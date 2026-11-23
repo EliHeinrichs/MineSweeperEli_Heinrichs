@@ -1,6 +1,37 @@
-﻿  Controller.cpp
+﻿  BoardLayout.cpp
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardLayout.cpp(35,85): error C2039: 'cellId': is not a member of 'MineSweeper::Cell'
+      C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\Cell.hpp(7,11):
+      see declaration of 'MineSweeper::Cell'
+  
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardLayout.cpp(35,21): error C2660: 'CheckCollisionPointRec': function does not take 1 arguments
+      C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\packages\raylib.6.2.0\build\native\include\raylib.h(1348,12):
+      see declaration of 'CheckCollisionPointRec'
+      C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardLayout.cpp(35,21):
+      while trying to match the argument list '(Vector2)'
+  
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardLayout.cpp(37,53): error C2039: 'cellId': is not a member of 'MineSweeper::Cell'
+      C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\Cell.hpp(7,11):
+      see declaration of 'MineSweeper::Cell'
+  
+  BoardModel.cpp
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(2,10): warning C4067: unexpected tokens following preprocessor directive - expected a newline
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(15,56): error C2280: 'std::array<std::array<MineSweeper::Cell,9>,9>::array(void)': attempting to reference a deleted function
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\array(570,1):
+      compiler has generated 'std::array<std::array<MineSweeper::Cell,9>,9>::array' here
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\array(570,1):
+      'std::array<std::array<MineSweeper::Cell,9>,9>::array(void)': function was implicitly deleted because a data member invokes a deleted or inaccessible function 'std::array<MineSweeper::Cell,9>::array(void)'
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\array(570,1):
+      'std::array<MineSweeper::Cell,9>::array(void)': function was implicitly deleted because a data member 'std::array<MineSweeper::Cell,9>::_Elems' has either no appropriate default constructor or overload resolution was ambiguous
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\array(564,9):
+      see declaration of 'std::array<MineSweeper::Cell,9>::_Elems'
+  
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(54,68): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(54,70): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+  Controller.cpp
   MineSweeperEli_Heinrichs.cpp
-D:\Game Dev\Fall 26\Programming\MineSweeperEli_Heinrichs\MineSweeperEli_Heinrichs.cpp(16,21): warning C4101: 'layout': unreferenced local variable
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\MineSweeperEli_Heinrichs.cpp(16,21): warning C4101: 'layout': unreferenced local variable
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardModel.hpp(19,31): warning C4506: no definition for inline function 'void MineSweeper::BoardModel::InitBoard(void)'
+  (compiling source file 'MineSweeperEli_Heinrichs.cpp')
+  
+  View.cpp
   Generating Code...
-LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
-  MineSweeperEli_Heinrichs.vcxproj -> D:\Game Dev\Fall 26\Programming\MineSweeperEli_Heinrichs\x64\Debug\MineSweeperEli_Heinrichs.exe

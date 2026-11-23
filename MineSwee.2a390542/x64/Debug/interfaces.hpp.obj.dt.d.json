@@ -1,10 +1,10 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "d:\\game dev\\fall 26\\programming\\minesweepereli_heinrichs\\interfaces.hpp",
+        "Source": "c:\\users\\eheinrichs3\\desktop\\minesweepereli_heinrichs\\interfaces.hpp",
         "ProvidedModule": "",
         "Includes": [
-            "d:\\game dev\\fall 26\\programming\\minesweepereli_heinrichs\\boardmodel.hpp",
+            "c:\\users\\eheinrichs3\\desktop\\minesweepereli_heinrichs\\boardmodel.hpp",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\array",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\vcruntime.h",

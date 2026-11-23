@@ -141,6 +141,7 @@
   <ItemGroup>
     <ClCompile Include="BoardLayout.cpp" />
     <ClCompile Include="BoardModel.cpp" />
+    <ClCompile Include="Cell.cpp" />
     <ClCompile Include="Controller.cpp" />
     <ClCompile Include="MineSweeperEli_Heinrichs.cpp" />
     <ClCompile Include="View.cpp" />
@@ -148,6 +149,7 @@
   <ItemGroup>
     <ClInclude Include="BoardLayout.hpp" />
     <ClInclude Include="BoardModel.hpp" />
+    <ClInclude Include="Cell.hpp" />
     <ClInclude Include="Controller.hpp" />
     <ClInclude Include="interfaces.hpp" />
     <ClInclude Include="View.hpp" />

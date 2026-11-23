@@ -12,23 +12,23 @@ namespace MineSweeper {
     /** @brief Run the graphical game, handling input and drawing each frame. */
     int runRaylib() {
         BoardModel model;
-        Controller controller;
+       // Controller controller;
         BoardLayout layout;
 
-        InitWindow(View::windowW(), View::windowH(), "Toads & Frogs - Raylib");
+     //   InitWindow(View::windowW(), View::windowH(), "Toads & Frogs - Raylib");
         SetTargetFPS(60);
 
         {   // Open a scope to control the lifetime of our RaylibView. 
             // The View's textures must live entirely within the Window's lifetime.
-            View view;
-
+          //  View view;
+            model.InitBoard();
             while (!WindowShouldClose()) {
-                controller.handleInput(model);
+               // controller.handleInput(model);
 
 
 
                 BeginDrawing();
-                view.draw(model);
+                //view.draw(model);
                 EndDrawing();
             }
 

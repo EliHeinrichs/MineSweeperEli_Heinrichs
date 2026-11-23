@@ -12,7 +12,7 @@ namespace MineSweeper {
         static Rectangle board();
 
         /** @brief Screen rectangle of a zero-based cell. Assertion: The index must be valid. */
-        static Rectangle cellRect(int index);
+        static Rectangle cellRect(Vector2 id);
 
         /** @brief Zero-based cell under a point, or nullopt if the point is off the board.
          *
@@ -24,6 +24,6 @@ namespace MineSweeper {
          * }
          * @endcode
          */
-        static std::optional<int> cellAt(Vector2 point);
+        static std::optional<Vector2> cellAt(Vector2 point);
     };
 }
