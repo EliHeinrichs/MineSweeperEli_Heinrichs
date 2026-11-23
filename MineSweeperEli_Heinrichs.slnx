@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="MineSweeperEli_Heinrichs.vcxproj" Id="2a390542-dd1c-4593-958e-12603ea7bb6b" />
+</Solution>

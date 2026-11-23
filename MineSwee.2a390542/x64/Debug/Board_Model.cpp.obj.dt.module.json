@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "MineSwee.2a390542\\x64\\Debug\\Board_Model.obj",
+            "outputs": [
+                "MineSwee.2a390542\\x64\\Debug\\Board_Model.cpp.obj.dt.module.json",
+                "MineSwee.2a390542\\x64\\Debug\\Board_Model.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
