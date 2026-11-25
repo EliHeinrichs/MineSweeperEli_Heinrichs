@@ -1,5 +1,4 @@
 #pragma once
-
 #include <array>
 #include "Cell.hpp"
 
@@ -8,8 +7,8 @@ namespace MineSweeper {
     public:
         static constexpr int BoardX = 9;
         static constexpr int BoardY = 9;
-        static constexpr int bombCount = 8;
-
+        static constexpr int bombCount = 10;
+    
         enum class GameState {
             Playing,
             Won,
@@ -27,6 +26,6 @@ namespace MineSweeper {
         Cell cellAt(int index) const;
         bool isIDValid(int index) const;
     };
-  
+    int bombIndex[];
 
 }

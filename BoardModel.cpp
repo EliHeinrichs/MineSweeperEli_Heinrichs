@@ -1,9 +1,17 @@
 #include "BoardModel.hpp"
+#include "Cell.hpp"
+
+int randomNumber(int min, int max) {
+    const int range = max - min + 1;
+    return rand() % range + min;
+}
 
 namespace MineSweeper {
 
+
     std::array<Cell, BoardModel::BoardX* BoardModel::BoardY>
         BoardModel::CellArray{};
+    int bombIndex[];
 
     BoardModel::BoardModel()
     {
@@ -21,9 +29,20 @@ namespace MineSweeper {
         {
             CellArray[i] = Cell(Cell::Type::hidden);
         }
+
+    
+        for (int r = 0; r <= bombCount; r++)
+        {
+       
+            int placer = randomNumber(0,CellArray.size()-1);
+            CellArray[placer].MakeMine();
+
+         
+
+        }
     }
 
-    Cell BoardModel::cellAt(int index) const
+   Cell BoardModel::cellAt(int index) const
     {
         if (isIDValid(index))
             return CellArray[index];

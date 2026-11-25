@@ -1,8 +1,1 @@
-﻿  MineSweeperEli_Heinrichs.cpp
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\MineSweeperEli_Heinrichs.cpp(18,20): error C2653: 'View': is not a class or namespace name
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\MineSweeperEli_Heinrichs.cpp(18,37): error C2653: 'View': is not a class or namespace name
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\MineSweeperEli_Heinrichs.cpp(18,43): error C3861: 'windowH': identifier not found
-  View.cpp
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(85,6): error C2653: 'View': is not a class or namespace name
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(86,6): error C2653: 'View': is not a class or namespace name
-  Generating Code...
+﻿  MineSweeperEli_Heinrichs.vcxproj -> C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\x64\Debug\MineSweeperEli_Heinrichs.exe

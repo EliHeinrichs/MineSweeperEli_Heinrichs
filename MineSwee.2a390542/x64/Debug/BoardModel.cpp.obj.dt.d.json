@@ -78,9 +78,7 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\malloc.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\zmmintrin.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\ammintrin.h",
-            "c:\\users\\elifr\\desktop\\minesweepereli_heinrichs\\cell.hpp",
-            "c:\\users\\elifr\\desktop\\minesweepereli_heinrichs\\packages\\raylib.6.2.0\\build\\native\\include\\raylib.h",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\stdarg.h"
+            "c:\\users\\elifr\\desktop\\minesweepereli_heinrichs\\cell.hpp"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

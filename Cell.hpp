@@ -1,6 +1,4 @@
 #pragma once
-#include "raylib.h"
-#include "BoardModel.hpp"
 
 namespace MineSweeper {
 
@@ -10,7 +8,7 @@ namespace MineSweeper {
             mine,
             hidden,
             revealed,
-            flagged,
+            flagged
         };
 
         Type type;
@@ -22,5 +20,4 @@ namespace MineSweeper {
 
         void MakeMine();
     };
-
 };

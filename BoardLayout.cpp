@@ -11,20 +11,31 @@ namespace MineSweeper {
         return  { Left,Top, CellSize * BoardModel::BoardX,CellSize * BoardModel::BoardY };
     }
 
+    Rectangle BoardLayout::cellRect(int index)
+    {
+        assert(index >= 0 && index < BoardModel::BoardX * BoardModel::BoardY);
+
+        int column = index % BoardModel::BoardX;
+        int row = index / BoardModel::BoardX;
+
+        return {
+            Left + column * CellSize,
+            Top + row * CellSize,
+            CellSize,
+            CellSize
+        };
+    }
+
     std::optional<int> BoardLayout::cellAt(Vector2 point)
     {
-        if (!CheckCollisionPointRec(point, board()))
+        for (int i = 0; i < BoardModel::BoardX * BoardModel::BoardY; i++)
         {
-            return std::nullopt;
-        }
+            if (CheckCollisionPointRec(point, cellRect(i)))
+            {
+                return i;
+            }
+        } 
 
-        // get position relative to the board
-        int column = (point.x - Left) / CellSize;
-        int row = (point.y - Top) / CellSize;
-
-        // convert the 2D coordinates into 1D array index
-        int index = row * BoardModel::BoardX + column;
-
-        return index;
+        return std::nullopt;
     }
 }

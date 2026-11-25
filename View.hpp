@@ -3,18 +3,18 @@
 #include "raylib.h"
 
 namespace MineSweeper {
-   /* class View : public IView {
+    class View : public IView {
     public:
 
         // public variables for game visual margins
 
 
         /** @brief Render the current model using already loaded resources. */
-      //  void draw(const BoardModel& model) override;
+        void draw(const BoardModel& model) override;
 
         /** @brief Window width in pixels, available before view construction. */
         static int windowW();
-        /** @brief Window height in pixels, available before view construction. 
+        /** @brief Window height in pixels, available before view construction. */
         static int windowH();
-    };*/
+    };
 }
