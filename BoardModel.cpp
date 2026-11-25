@@ -1,18 +1,23 @@
 #include "BoardModel.hpp"
 #include "Cell.hpp"
+#include "raylib.h"
 
-int randomNumber(int min, int max) {
-    const int range = max - min + 1;
-    return rand() % range + min;
+
+bool contains(int arr[], int size, int value) {
+    for (int i = 0; i < size; i++) {
+        if (arr[i] == value) {
+            return true;
+        }
+    }
+    return false;
 }
-
 namespace MineSweeper {
 
 
     std::array<Cell, BoardModel::BoardX* BoardModel::BoardY>
         BoardModel::CellArray{};
-    int bombIndex[];
 
+    int bombIndex[BoardModel::bombCount];
     BoardModel::BoardModel()
     {
         reset();
@@ -31,11 +36,18 @@ namespace MineSweeper {
         }
 
     
-        for (int r = 0; r <= bombCount; r++)
+        for (int r = 0; r < bombCount; r++)
         {
        
-            int placer = randomNumber(0,CellArray.size()-1);
+            int placer = GetRandomValue(0, CellArray.size() - 1);
+           
+            while (contains(bombIndex, bombCount, placer))
+            {
+                placer = GetRandomValue(0, CellArray.size() - 1);
+            }
+ 
             CellArray[placer].MakeMine();
+            bombIndex[r] = placer;
 
          
 
