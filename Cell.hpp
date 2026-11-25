@@ -6,23 +6,21 @@ namespace MineSweeper {
 
     class Cell {
     public:
-        enum Type {
+        enum class Type {
             mine,
             hidden,
             revealed,
             flagged,
         };
+
         Type type;
 
-        Cell(Vector2 id, Type type) :
-            type{ type } {
+        Cell(Type type = Type::hidden)
+            : type{ type }
+        {
         }
 
         void MakeMine();
-        //  int SetAdjacentMines(BoardModel& model);
-
-
-
     };
 
 };

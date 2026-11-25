@@ -13,13 +13,13 @@ namespace MineSweeper {
 		case BoardModel::Cell::Empty: return '.';
 		default: return 'X';
 		}
-	}
+	} */
 
 	// gets the layouts rect params and sets them for display
 	static constexpr float top{ BoardLayout::Top };
 	static constexpr float cellSize{ BoardLayout::CellSize };
 	static constexpr  float left{ BoardLayout::Left };
-
+	/*
 	void View::draw(const BoardModel& model) {
 		ClearBackground(RAYWHITE);
 
@@ -68,7 +68,7 @@ namespace MineSweeper {
 
 
 		// Change intruction text based on model status
-		/*if (model.isSolved()) {
+		if (model.isSolved()) {
 			DrawText("Solved! Press R to restart.", left, top + cellSize * 3, 30, BLUE);
 		}
 		else if (model.state() == BoardModel::GameState::Lost)
@@ -80,8 +80,8 @@ namespace MineSweeper {
 			DrawText("Choose a piece to move.", left, top + cellSize * 3, 30, DARKGRAY);
 		} 
 
-	} */
-
-	//int View::windowW() { return 1200; }
-	//int View::windowH() { return 600; }
+	} 
+	*/
+	int View::windowW() { return 1200; }
+	int View::windowH() { return 600; }
 }
