@@ -1,1 +1,12 @@
-﻿  MineSweeperEli_Heinrichs.vcxproj -> C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\x64\Debug\MineSweeperEli_Heinrichs.exe
+﻿  BoardLayout.cpp
+  BoardModel.cpp
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(42,61): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(46,61): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  Controller.cpp
+  MineSweeperEli_Heinrichs.cpp
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\MineSweeperEli_Heinrichs.cpp(14,21): warning C4101: 'layout': unreferenced local variable
+  View.cpp
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(60,40): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(61,37): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
+  Generating Code...
+  MineSweeperEli_Heinrichs.vcxproj -> C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\x64\Debug\MineSweeperEli_Heinrichs.exe

@@ -40,16 +40,16 @@ namespace MineSweeper {
         {
        
             int placer = GetRandomValue(0, CellArray.size() - 1);
-           
+          
+
             while (contains(bombIndex, bombCount, placer))
             {
                 placer = GetRandomValue(0, CellArray.size() - 1);
             }
  
-            CellArray[placer].MakeMine();
+       
             bombIndex[r] = placer;
-
-         
+            CellArray[placer].MakeMine();
 
         }
     }
