@@ -53,6 +53,10 @@ namespace MineSweeper {
 				}
 
 			}
+			DrawText(TextFormat("%d", index), BoardLayout::cellRect(index).x + BoardLayout::CellSize / 3,
+				BoardLayout::cellRect(index).y + BoardLayout::CellSize /4,
+				40, BLACK);
+
 		}
 
 	} 

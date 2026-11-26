@@ -1,12 +1,12 @@
-﻿  BoardLayout.cpp
-  BoardModel.cpp
+﻿  BoardModel.cpp
 C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(42,61): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(46,61): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
-  Controller.cpp
-  MineSweeperEli_Heinrichs.cpp
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\MineSweeperEli_Heinrichs.cpp(14,21): warning C4101: 'layout': unreferenced local variable
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(47,61): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  Cell.cpp
   View.cpp
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(60,40): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(61,37): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(57,36): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(56,69): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(64,40): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(65,37): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
   Generating Code...
+LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
   MineSweeperEli_Heinrichs.vcxproj -> C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\x64\Debug\MineSweeperEli_Heinrichs.exe

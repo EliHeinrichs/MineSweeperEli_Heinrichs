@@ -1,5 +1,5 @@
 #pragma once
-
+#include <vector>
 namespace MineSweeper {
 
     class Cell {
@@ -19,5 +19,6 @@ namespace MineSweeper {
         }
 
         void MakeMine();
+
     };
 };

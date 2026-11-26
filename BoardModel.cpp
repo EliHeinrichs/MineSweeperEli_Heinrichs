@@ -67,4 +67,53 @@ namespace MineSweeper {
         return index >= 0 && index < BoardX * BoardY;
     }
 
+
+    std::vector<int> BoardModel::getAdjacentCells(int index)
+    {
+        std::vector<int> adjacent;
+
+        if (!isIDValid(index))
+            return adjacent;
+
+        int row = index / BoardX;
+        int col = index % BoardX;
+
+        // Check all 8 surrounding positions
+        for (int y = -1; y <= 1; y++)
+        {
+            for (int x = -1; x <= 1; x++)
+            {
+                // Skip the current cell
+                if (x == 0 && y == 0)
+                    continue;
+
+                int newRow = row + y;
+                int newCol = col + x;
+
+                // Check board boundaries
+                if (newRow >= 0 && newRow < BoardY &&
+                    newCol >= 0 && newCol < BoardX)
+                {
+                    int adjacentIndex = newRow * BoardX + newCol;
+                    adjacent.push_back(adjacentIndex);
+                }
+            }
+        }
+
+        return adjacent;
+    }
+    int BoardModel::countAdjacentMines(int index) 
+    {
+        int count = 0;
+
+        for (int adjacent : getAdjacentCells(index))
+        {
+            if (CellArray[adjacent].type == Cell::Type::mine)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
 }

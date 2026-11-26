@@ -21,7 +21,8 @@ namespace MineSweeper {
 
         void reset();
         void InitBoard();
-
+        std::vector<int> getAdjacentCells(int index);
+        int countAdjacentMines(int index);
         GameState state() const;
         Cell cellAt(int index) const;
         bool isIDValid(int index) const;
