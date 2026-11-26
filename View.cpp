@@ -31,7 +31,7 @@ namespace MineSweeper {
 		//this draws a rect for each index of board size, these are the outlines for the toads and frogs
 		for (int index{ 0 }; index < BoardModel::CellArray.size(); ++index) {
 
-			
+
 			// check with the layout to see if the mouse is hovering this indexes rect, then draw a red or black rect accordingly
 
 
@@ -50,13 +50,18 @@ namespace MineSweeper {
 				else {
 					DrawRectangleRec(BoardLayout::cellRect(index), GRAY);
 					DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
+
+
 				}
 
 			}
-			DrawText(TextFormat("%d", index), BoardLayout::cellRect(index).x + BoardLayout::CellSize / 3,
-				BoardLayout::cellRect(index).y + BoardLayout::CellSize /4,
-				40, BLACK);
 
+			if (model.cellAt(index).adjacentMines > 0 && model.cellAt(index).type != Cell::Type::mine)
+			{
+				DrawText(TextFormat("%d", model.cellAt(index).adjacentMines), BoardLayout::cellRect(index).x + BoardLayout::CellSize / 3,
+					BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+					40, BLACK);
+		    }
 		}
 
 	} 

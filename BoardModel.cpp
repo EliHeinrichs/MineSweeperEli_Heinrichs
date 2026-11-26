@@ -1,7 +1,7 @@
 #include "BoardModel.hpp"
 #include "Cell.hpp"
 #include "raylib.h"
-
+#include <array>
 
 bool contains(int arr[], int size, int value) {
     for (int i = 0; i < size; i++) {
@@ -52,6 +52,14 @@ namespace MineSweeper {
             CellArray[placer].MakeMine();
 
         }
+
+        for (int j = 0; j < CellArray.size(); j++)
+        {
+            if (CellArray[j].type != Cell::Type::mine)
+            {
+                CellArray[j].SetMineCount(countAdjacentMines(j));
+            }
+        }
     }
 
    Cell BoardModel::cellAt(int index) const
@@ -68,40 +76,43 @@ namespace MineSweeper {
     }
 
 
-    std::vector<int> BoardModel::getAdjacentCells(int index)
+    std::array<int,8> BoardModel::getAdjacentCells(int index)
     {
-        std::vector<int> adjacent;
+        std::array<int, 8> adjacent = {};
 
         if (!isIDValid(index))
+        {
             return adjacent;
+        }
 
         int row = index / BoardX;
         int col = index % BoardX;
+        int count = 0;
 
-        // Check all 8 surrounding positions
         for (int y = -1; y <= 1; y++)
         {
             for (int x = -1; x <= 1; x++)
             {
-                // Skip the current cell
                 if (x == 0 && y == 0)
+                {
                     continue;
+                }
 
                 int newRow = row + y;
                 int newCol = col + x;
 
-                // Check board boundaries
-                if (newRow >= 0 && newRow < BoardY &&
-                    newCol >= 0 && newCol < BoardX)
+
+                if (newRow >= 0 && newRow < BoardY && newCol >= 0 && newCol < BoardX)
                 {
-                    int adjacentIndex = newRow * BoardX + newCol;
-                    adjacent.push_back(adjacentIndex);
+                    adjacent[count++] = newRow * BoardX + newCol;
                 }
+   
             }
         }
 
         return adjacent;
     }
+
     int BoardModel::countAdjacentMines(int index) 
     {
         int count = 0;

@@ -1,5 +1,5 @@
 #pragma once
-#include <vector>
+
 namespace MineSweeper {
 
     class Cell {
@@ -10,15 +10,18 @@ namespace MineSweeper {
             revealed,
             flagged
         };
-
+        int adjacentMines = {0};
         Type type;
 
+
         Cell(Type type = Type::hidden)
-            : type{ type }
-        {
+            : type{ type } {
         }
+    
+
 
         void MakeMine();
+        void SetMineCount(int amount);
 
     };
 };

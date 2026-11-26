@@ -1,6 +1,7 @@
 #pragma once
 #include <array>
 #include "Cell.hpp"
+#include <vector>
 
 namespace MineSweeper {
     class BoardModel {
@@ -21,7 +22,7 @@ namespace MineSweeper {
 
         void reset();
         void InitBoard();
-        std::vector<int> getAdjacentCells(int index);
+        std::array<int,8> getAdjacentCells(int index);
         int countAdjacentMines(int index);
         GameState state() const;
         Cell cellAt(int index) const;
