@@ -1,7 +1,7 @@
 #include "Controller.hpp"
 #include "raylib.h"
 #include "BoardLayout.hpp"
-#include <conio.h>
+#include <iostream>
 
 namespace MineSweeper {
 
@@ -17,14 +17,15 @@ namespace MineSweeper {
 		}
 
 
-		auto cell = BoardLayout::cellAt(GetMousePosition());
+		int cell = BoardLayout::cellAt(GetMousePosition());
 
 		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
 		{
-			if (cell.has_value())
-			{
+			
+			model.cellAt(cell).SetType(Cell::Type::revealed);
+
 			//	model.tryMove(*cell);
-			}
+			
 		}
 
 

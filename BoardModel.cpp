@@ -2,6 +2,7 @@
 #include "Cell.hpp"
 #include "raylib.h"
 #include <array>
+#include <iostream>
 
 bool contains(int arr[], int size, int value) {
     for (int i = 0; i < size; i++) {
@@ -49,7 +50,7 @@ namespace MineSweeper {
  
        
             bombIndex[r] = placer;
-            CellArray[placer].MakeMine();
+            CellArray[placer].SetType(Cell::Type::mine);
 
         }
 
@@ -58,6 +59,9 @@ namespace MineSweeper {
             if (CellArray[j].type != Cell::Type::mine)
             {
                 CellArray[j].SetMineCount(countAdjacentMines(j));
+                CellArray[j].SetType(Cell::Type::hidden);
+               // std::cout << CellArray[j].adjacentMines << "\n";
+         
             }
         }
     }
@@ -124,7 +128,6 @@ namespace MineSweeper {
                 count++;
             }
         }
-
         return count;
     }
 }

@@ -3,9 +3,9 @@
 
 
 namespace MineSweeper {
-    void Cell::MakeMine()
+    void Cell::SetType(Type type)
     {
-        type = Type::mine;
+        type = type;
     }
     void Cell::SetMineCount(int amount) {
        

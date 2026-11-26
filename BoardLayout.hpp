@@ -11,6 +11,6 @@ namespace MineSweeper {
 
         static Rectangle board();
         static Rectangle cellRect(int index);
-        static std::optional<int> cellAt(Vector2 point);
+        static int cellAt(Vector2 point);
     };
 }

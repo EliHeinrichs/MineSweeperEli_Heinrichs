@@ -26,7 +26,7 @@ namespace MineSweeper {
         };
     }
 
-    std::optional<int> BoardLayout::cellAt(Vector2 point)
+    int BoardLayout::cellAt(Vector2 point)
     {
         for (int i = 0; i < BoardModel::BoardX * BoardModel::BoardY; i++)
         {
@@ -36,6 +36,6 @@ namespace MineSweeper {
             }
         } 
 
-        return std::nullopt;
+        return {};
     }
 }
