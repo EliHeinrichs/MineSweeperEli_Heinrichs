@@ -1066,3 +1066,5 @@ dkms.conf
 .vs/MineSweeperEli_Heinrichs.slnx/v18/ipch/AutoPCH/f59cf29a57320029/CELL.ipch
 .vs/MineSweeperEli_Heinrichs.slnx/v18/ipch/AutoPCH/fa4c24c102dd5a2c/BOARDMODEL.ipch
 .vs/MineSweeperEli_Heinrichs.slnx/v18/ipch/AutoPCH/fc896b6a8b53173b/MINESWEEPERELI_HEINRICHS.ipch
+*.vsidx
+*.ipch
