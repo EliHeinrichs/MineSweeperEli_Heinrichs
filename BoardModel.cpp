@@ -19,6 +19,7 @@ namespace MineSweeper {
         BoardModel::CellArray{};
 
     int bombIndex[BoardModel::bombCount];
+
     BoardModel::BoardModel()
     {
         reset();
@@ -28,45 +29,73 @@ namespace MineSweeper {
     {
         InitBoard();
     }
+    std::array<int, 8> BoardModel::getAdjacentCells(int index)
+    {
+        std::array<int, 8> adjacent;
+        adjacent.fill(-1);
+
+        if (!isIDValid(index))
+            return adjacent;
+
+        int row = index / BoardX;
+        int col = index % BoardX;
+
+        int count = 0;
+
+        for (int y = -1; y <= 1; y++)
+        {
+            for (int x = -1; x <= 1; x++)
+            {
+                if (x == 0 && y == 0)
+                    continue;
+
+                int newRow = row + y;
+                int newCol = col + x;
+
+                if (newRow >= 0 && newRow < BoardY &&
+                    newCol >= 0 && newCol < BoardX)
+                {
+                    adjacent[count++] = newRow * BoardX + newCol;
+                }
+            }
+        }
+
+        return adjacent;
+    }
 
     void BoardModel::InitBoard()
     {
         for (int i = 0; i < BoardX * BoardY; i++)
         {
-            CellArray[i] = Cell(Cell::Type::hidden);
+            CellArray[i].type = Cell::Type::hidden;
+            CellArray[i].adjacentMines = 0;
         }
 
-    
-        for (int r = 0; r < bombCount; r++)
-        {
-       
-            int placer = GetRandomValue(0, CellArray.size() - 1);
-          
+        // Place mines
+        int placed = 0;
 
-            while (contains(bombIndex, bombCount, placer))
+        while (placed < bombCount)
+        {
+            int index = GetRandomValue(0, BoardX * BoardY - 1);
+
+            if (CellArray[index].type != Cell::Type::mine)
             {
-                placer = GetRandomValue(0, CellArray.size() - 1);
+                CellArray[index].type = Cell::Type::mine;
+                placed++;
             }
- 
-       
-            bombIndex[r] = placer;
-            CellArray[placer].SetType(Cell::Type::mine);
-
         }
 
-        for (int j = 0; j < CellArray.size(); j++)
+        // Count adjacent mines
+        for (int i = 0; i < BoardX * BoardY; i++)
         {
-            if (CellArray[j].type != Cell::Type::mine)
+            if (CellArray[i].type != Cell::Type::mine)
             {
-                CellArray[j].SetMineCount(countAdjacentMines(j));
-                CellArray[j].SetType(Cell::Type::hidden);
-               // std::cout << CellArray[j].adjacentMines << "\n";
-         
+                CellArray[i].adjacentMines = countAdjacentMines(i);
             }
         }
     }
 
-   Cell BoardModel::cellAt(int index) const
+    Cell BoardModel::cellAt(int index) const
     {
         if (isIDValid(index))
             return CellArray[index];
@@ -80,54 +109,21 @@ namespace MineSweeper {
     }
 
 
-    std::array<int,8> BoardModel::getAdjacentCells(int index)
-    {
-        std::array<int, 8> adjacent = {};
-
-        if (!isIDValid(index))
-        {
-            return adjacent;
-        }
-
-        int row = index / BoardX;
-        int col = index % BoardX;
-        int count = 0;
-
-        for (int y = -1; y <= 1; y++)
-        {
-            for (int x = -1; x <= 1; x++)
-            {
-                if (x == 0 && y == 0)
-                {
-                    continue;
-                }
-
-                int newRow = row + y;
-                int newCol = col + x;
-
-
-                if (newRow >= 0 && newRow < BoardY && newCol >= 0 && newCol < BoardX)
-                {
-                    adjacent[count++] = newRow * BoardX + newCol;
-                }
-   
-            }
-        }
-
-        return adjacent;
-    }
-
-    int BoardModel::countAdjacentMines(int index) 
+    int BoardModel::countAdjacentMines(int index)
     {
         int count = 0;
 
         for (int adjacent : getAdjacentCells(index))
         {
+            if (adjacent == -1)
+                continue;
+
             if (CellArray[adjacent].type == Cell::Type::mine)
-            {
                 count++;
-            }
         }
+
         return count;
     }
+
+
 }

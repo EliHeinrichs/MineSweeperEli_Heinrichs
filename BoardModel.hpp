@@ -21,9 +21,11 @@ namespace MineSweeper {
         BoardModel();  // Constructor
 
         void reset();
-        void InitBoard();
-        std::array<int,8> getAdjacentCells(int index);
+
+        std::array<int, 8> getAdjacentCells(int index);
+
         int countAdjacentMines(int index);
+        void InitBoard();
         GameState state() const;
         Cell cellAt(int index) const;
         bool isIDValid(int index) const;

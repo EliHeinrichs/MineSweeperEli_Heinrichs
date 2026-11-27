@@ -55,11 +55,15 @@ namespace MineSweeper {
 				}
 		
 			}
-			if (model.cellAt(index).type == Cell::Type::revealed)
+			if (model.cellAt(index).type == Cell::Type::hidden)
 			{
-				DrawText(TextFormat("%d", model.cellAt(index).adjacentMines), BoardLayout::cellRect(index).x + BoardLayout::CellSize / 3,
+				DrawText(
+					TextFormat("%d", model.cellAt(index).adjacentMines),
+					BoardLayout::cellRect(index).x + BoardLayout::CellSize / 3,
 					BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-					40, BLACK);
+					40,
+					BLACK
+				);
 			}
 			
 		}

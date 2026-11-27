@@ -7,9 +7,9 @@ namespace MineSweeper {
     {
         type = type;
     }
-    void Cell::SetMineCount(int amount) {
-       
-        adjacentMines = amount;
+    void Cell::SetMineCount(int count)
+    {
+        adjacentMines = count;
     }
    
 }
