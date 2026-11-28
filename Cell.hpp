@@ -5,13 +5,14 @@ namespace MineSweeper {
     class Cell {
     public:
         enum class Type {
-            mine,
+            question,
             hidden,
             revealed,
             flagged
         };
         int adjacentMines = {0};
         Type type;
+        bool mine = false;
 
 
         Cell(Type type = Type::hidden)
@@ -22,6 +23,7 @@ namespace MineSweeper {
 
         void SetMineCount(int amount);
         void SetType(Type type);
+        void MakeMine();
 
     };
 };

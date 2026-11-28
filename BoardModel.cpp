@@ -78,9 +78,9 @@ namespace MineSweeper {
         {
             int index = GetRandomValue(0, BoardX * BoardY - 1);
 
-            if (CellArray[index].type != Cell::Type::mine)
+            if (!CellArray[index].mine)
             {
-                CellArray[index].type = Cell::Type::mine;
+                CellArray[index].MakeMine();
                 placed++;
             }
         }
@@ -88,7 +88,7 @@ namespace MineSweeper {
         // Count adjacent mines
         for (int i = 0; i < BoardX * BoardY; i++)
         {
-            if (CellArray[i].type != Cell::Type::mine)
+            if (!CellArray[i].mine)
             {
                 CellArray[i].adjacentMines = countAdjacentMines(i);
             }
@@ -116,10 +116,13 @@ namespace MineSweeper {
         for (int adjacent : getAdjacentCells(index))
         {
             if (adjacent == -1)
+            {
                 continue;
-
-            if (CellArray[adjacent].type == Cell::Type::mine)
+            }
+            if (CellArray[adjacent].mine)
+            { 
                 count++;
+            }
         }
 
         return count;

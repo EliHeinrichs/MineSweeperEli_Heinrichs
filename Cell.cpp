@@ -13,5 +13,10 @@ namespace MineSweeper {
     {
         adjacentMines = count;
     }
+
+	void Cell::MakeMine()
+	{
+		mine = true;
+	}
    
 }

@@ -42,7 +42,7 @@ namespace MineSweeper {
 			}
 			else {
 
-				if (model.cellAt(index).type == Cell::Type::mine)
+				if (model.cellAt(index).mine)
 				{
 					DrawRectangleRec(BoardLayout::cellRect(index), BLUE);
 					DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
@@ -57,13 +57,83 @@ namespace MineSweeper {
 			}
 			if (model.cellAt(index).type == Cell::Type::revealed)
 			{
-				DrawText(
+				switch (model.cellAt(index).adjacentMines)
+				{
+				case 1:
+					DrawText(
+						TextFormat("%d", model.cellAt(index).adjacentMines),
+						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
+						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+						40,
+						SKYBLUE
+					);
+					break;
+				case 2:
+					DrawText(
+						TextFormat("%d", model.cellAt(index).adjacentMines),
+						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
+						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+						40,
+						GREEN
+					);
+					break;
+				case 3:
+					DrawText(
+						TextFormat("%d", model.cellAt(index).adjacentMines),
+						BoardLayout::cellRect(index).x + BoardLayout::CellSize  /2.7,
+						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+						40,
+						RED
+					);
+					break;
+				case 4:
+					DrawText(
+						TextFormat("%d", model.cellAt(index).adjacentMines),
+						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
+						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+						40,
+						DARKBLUE
+					);
+					break;
+				case 5:			DrawText(
 					TextFormat("%d", model.cellAt(index).adjacentMines),
-					BoardLayout::cellRect(index).x + BoardLayout::CellSize / 3,
+					BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7
 					BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
 					40,
-					BLACK
+					BROWN
 				);
+					break;
+				case 6:
+					DrawText(
+						TextFormat("%d", model.cellAt(index).adjacentMines),
+						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
+						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+						40,
+						BLUE
+					);
+					break;
+				case 7:
+					DrawText(
+						TextFormat("%d", model.cellAt(index).adjacentMines),
+						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
+						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+						40,
+						BLACK
+					);
+					break;
+				case 8:
+					DrawText(
+						TextFormat("%d", model.cellAt(index).adjacentMines),
+						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
+						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+						40,
+						GRAY
+					);
+					break;
+				default:
+					break;
+			}
+	
 			}
 			
 		}

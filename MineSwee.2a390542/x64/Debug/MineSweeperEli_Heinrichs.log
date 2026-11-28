@@ -1,4 +1,20 @@
-﻿  BoardLayout.cpp
-  Controller.cpp
-  Generating Code...
+﻿  View.cpp
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(66,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(65,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(75,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(74,38): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(84,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(83,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(93,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(92,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(101,37): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(100,37): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(110,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(109,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(119,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(118,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(128,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(127,38): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(143,40): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\View.cpp(144,37): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
   MineSweeperEli_Heinrichs.vcxproj -> C:\Users\elifr\OneDrive\Desktop\MineSweeperEli_Heinrichs\x64\Debug\MineSweeperEli_Heinrichs.exe

@@ -20,18 +20,35 @@ namespace MineSweeper {
 	
 		int cell = BoardLayout::cellAt(GetMousePosition());
 
-		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && model.CellArray[cell].type != Cell::Type::flagged)
 		{
 			
-			
-			model.CellArray[cell].SetType(Cell::Type::revealed);
+			if (!model.CellArray[cell].mine)
+			{
+				
+				model.CellArray[cell].SetType(Cell::Type::revealed);
 
-			std::cout << cell;
-			//	model.tryMove(*cell);
+				std::cout << cell;
+				//	model.tryMove(*cell);
+			}
+		
 			
 		}
 
+		if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON) && model.CellArray[cell].type != Cell::Type::revealed)
+		{
 
+			if (!model.CellArray[cell].mine)
+			{
+
+				model.CellArray[cell].SetType(Cell::Type::revealed);
+
+				std::cout << cell;
+				//	model.tryMove(*cell);
+			}
+
+
+		}
 
 
 	}
