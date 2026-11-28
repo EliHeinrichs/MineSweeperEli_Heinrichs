@@ -13,17 +13,20 @@ namespace MineSweeper {
 
 	     if (IsKeyDown('r') || IsKeyDown('R'))
 		{
-			model.reset();
+			model.InitBoard();
 		}
 
 
+	
 		int cell = BoardLayout::cellAt(GetMousePosition());
 
 		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
 		{
 			
-			model.cellAt(cell).SetType(Cell::Type::revealed);
+			
+			model.CellArray[cell].SetType(Cell::Type::revealed);
 
+			std::cout << cell;
 			//	model.tryMove(*cell);
 			
 		}

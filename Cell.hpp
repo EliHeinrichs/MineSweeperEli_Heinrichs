@@ -18,7 +18,7 @@ namespace MineSweeper {
             : type{ type } {
         }
     
-
+         
 
         void SetMineCount(int amount);
         void SetType(Type type);

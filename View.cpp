@@ -26,7 +26,7 @@ namespace MineSweeper {
 		// title text
 		DrawText("MineSweeper", 20, 0, 40, DARKGRAY);
 
-	
+
 
 		//this draws a rect for each index of board size, these are the outlines for the toads and frogs
 		for (int index{ 0 }; index < BoardModel::CellArray.size(); ++index) {
@@ -55,7 +55,7 @@ namespace MineSweeper {
 				}
 		
 			}
-			if (model.cellAt(index).type == Cell::Type::hidden)
+			if (model.cellAt(index).type == Cell::Type::revealed)
 			{
 				DrawText(
 					TextFormat("%d", model.cellAt(index).adjacentMines),

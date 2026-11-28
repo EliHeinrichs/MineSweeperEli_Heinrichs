@@ -19,7 +19,7 @@ namespace MineSweeper {
         BoardModel::CellArray{};
 
     int bombIndex[BoardModel::bombCount];
-
+      
     BoardModel::BoardModel()
     {
         reset();
