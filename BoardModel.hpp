@@ -27,6 +27,7 @@ namespace MineSweeper {
         int countAdjacentMines(int index);
         void InitBoard();
         GameState state() const;
+		void cellClicked(int index) const;
         Cell cellAt(int index) const;
         bool isIDValid(int index) const;
     };

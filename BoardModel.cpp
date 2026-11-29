@@ -47,8 +47,9 @@ namespace MineSweeper {
             for (int x = -1; x <= 1; x++)
             {
                 if (x == 0 && y == 0)
+                {
                     continue;
-
+                }
                 int newRow = row + y;
                 int newCol = col + x;
 
@@ -109,6 +110,8 @@ namespace MineSweeper {
     }
 
 
+
+
     int BoardModel::countAdjacentMines(int index)
     {
         int count = 0;
@@ -128,5 +131,16 @@ namespace MineSweeper {
         return count;
     }
 
+
+    void BoardModel::cellClicked(int index) const
+    {
+         
+        if(CellArray[index].mine)
+        {
+			state() = BoardModel::GameState::Lost;
+            return;
+        }   
+        CellArray[index].type = Cell::Type::revealed;
+    }
 
 }

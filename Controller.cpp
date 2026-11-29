@@ -25,8 +25,8 @@ namespace MineSweeper {
 			
 			if (!model.CellArray[cell].mine)
 			{
-				
-				model.CellArray[cell].SetType(Cell::Type::revealed);
+
+				model.cellClicked(cell);
 
 				std::cout << cell;
 				//	model.tryMove(*cell);
@@ -38,14 +38,14 @@ namespace MineSweeper {
 		if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON) && model.CellArray[cell].type != Cell::Type::revealed)
 		{
 
-			if (!model.CellArray[cell].mine)
-			{
+			
 
-				model.CellArray[cell].SetType(Cell::Type::revealed);
 
-				std::cout << cell;
-				//	model.tryMove(*cell);
-			}
+			model.CellArray[cell].SetType(Cell::Type::flagged);
+
+			std::cout << cell;
+			//	model.tryMove(*cell);
+			
 
 
 		}

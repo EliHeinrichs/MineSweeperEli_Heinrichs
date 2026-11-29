@@ -42,103 +42,96 @@ namespace MineSweeper {
 			}
 			else {
 
-				if (model.cellAt(index).mine)
-				{
-					DrawRectangleRec(BoardLayout::cellRect(index), BLUE);
-					DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
-				}
-				else {
-					DrawRectangleRec(BoardLayout::cellRect(index), GRAY);
-					DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
+		
+				DrawRectangleRec(BoardLayout::cellRect(index), GRAY);
+				DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
 
-
-				}
+				
 		
 			}
+
 			if (model.cellAt(index).type == Cell::Type::revealed)
 			{
-				switch (model.cellAt(index).adjacentMines)
-				{
-				case 1:
-					DrawText(
-						TextFormat("%d", model.cellAt(index).adjacentMines),
-						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
-						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-						40,
-						SKYBLUE
-					);
-					break;
-				case 2:
-					DrawText(
-						TextFormat("%d", model.cellAt(index).adjacentMines),
-						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
-						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-						40,
-						GREEN
-					);
-					break;
-				case 3:
-					DrawText(
-						TextFormat("%d", model.cellAt(index).adjacentMines),
-						BoardLayout::cellRect(index).x + BoardLayout::CellSize  /2.7,
-						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-						40,
-						RED
-					);
-					break;
-				case 4:
-					DrawText(
-						TextFormat("%d", model.cellAt(index).adjacentMines),
-						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
-						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-						40,
-						DARKBLUE
-					);
-					break;
-				case 5:			DrawText(
+
+				DrawText(
 					TextFormat("%d", model.cellAt(index).adjacentMines),
-					BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7
+					BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
 					BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
 					40,
-					BROWN
-				);
-					break;
-				case 6:
-					DrawText(
-						TextFormat("%d", model.cellAt(index).adjacentMines),
-						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
-						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-						40,
-						BLUE
-					);
-					break;
-				case 7:
-					DrawText(
-						TextFormat("%d", model.cellAt(index).adjacentMines),
-						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
-						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-						40,
-						BLACK
-					);
-					break;
-				case 8:
-					DrawText(
-						TextFormat("%d", model.cellAt(index).adjacentMines),
-						BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
-						BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-						40,
-						GRAY
-					);
-					break;
-				default:
-					break;
+					GetColor(model.cellAt(index).adjacentMines));
+
+
 			}
-	
-			}
-			
+
+
 		}
 
+		switch (BoardModel::GameState::Playing)
+		{
+		case BoardModel::GameState::Playing:
+			DrawText(
+				"Avoid The Mines!",
+				left  - BoardModel::BoardX /2,
+				top  + BoardModel::BoardY  * cellSize + cellSize /2,
+				40,
+				BLACK);
+			break;
+		case BoardModel::GameState::Won:
+			DrawText(
+				"You Won",
+				left - BoardModel::BoardX / 2,
+				top + BoardModel::BoardY * cellSize + cellSize / 2,
+				40,
+				BLACK);
+			break;
+		case BoardModel::GameState::Lost:
+			DrawText(
+				"You Lose",
+				left - BoardModel::BoardX / 2,
+				top + BoardModel::BoardY * cellSize + cellSize / 2,
+				40,
+				BLACK);
+			break;
+		}
+
+
 	} 
+
+	Color View::GetColor(int dispNumber)
+	{
+
+		switch (dispNumber)
+		{
+		case 1:
+			return SKYBLUE;
+			break;
+		case 2:
+			return GREEN;
+			break;
+		case 3:
+			return RED;
+			break;
+		case 4:
+			return DARKBLUE;
+			break;
+		case 5:
+			return BROWN;
+			break;
+		case 6:
+			return Color(0, 255, 240);
+			break;
+		case 7:
+			return BLACK;
+			break;
+		case 8:
+			return GRAY;
+			break;
+		default:
+			return BLACK;
+			break;
+		}
+	}
+
 	
 	int View::windowW() { return left * 2 + BoardModel::BoardX *BoardLayout::CellSize; }
 	int View::windowH() {return top *2 + BoardModel::BoardY * BoardLayout::CellSize;}
