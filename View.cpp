@@ -1,5 +1,6 @@
 #include "View.hpp"
 #include "BoardLayout.hpp"
+#include "./resources/"
 
 #include <string>
 
@@ -20,6 +21,21 @@ namespace MineSweeper {
 	static constexpr float cellSize{ BoardLayout::CellSize };
 	static constexpr  float left{ BoardLayout::Left };
 	
+	static Texture2D hiddenTexture;
+	static Texture2D revealedTexture;
+
+	void View::setupTextures()
+	{
+		 hiddenTexture = { LoadTexture("resources/tile_Hidden.png") };
+		 revealedTexture = { LoadTexture("resources/tile_Revealed.png") };
+	}
+
+	void unloadTextures()
+	{
+		UnloadTexture(hiddenTexture);
+		UnloadTexture(revealedTexture);
+	}
+
 	void View::draw(const BoardModel& model) {
 		ClearBackground(RAYWHITE);
 
@@ -44,10 +60,17 @@ namespace MineSweeper {
 
 				if (model.cellAt(index).type == Cell::Type::revealed)
 				{
-					DrawRectangleRec(BoardLayout::cellRect(index), WHITE);
+					//DrawRectangleRec(BoardLayout::cellRect(index), WHITE);
+					Rectangle sourceRec = { 0.0f, 0.0f,  800.0f,  800.0f };
+					Rectangle destRec = BoardLayout::cellRect(index);
+				
+					Vector2 origin = { (float)destRec.width / 2, (float)destRec.height / 2 };
+
+					DrawTexturePro(hiddenTexture, sourceRec, destRec, origin, 0, WHITE);
+
+					//DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
 
 
-					DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
 					if (model.cellAt(index).adjacentMines > 0)
 					{
 

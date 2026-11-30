@@ -19,6 +19,7 @@ namespace MineSweeper {
         {   // Open a scope to control the lifetime of our RaylibView. 
             // The View's textures must live entirely within the Window's lifetime.
             View view;
+            view.setupTextures();
            // model.InitBoard();
             
             while (!WindowShouldClose()) {
@@ -31,9 +32,11 @@ namespace MineSweeper {
                 EndDrawing();
             }
 
+            view.unloadTextures();
+
         } // Destroy the view (and unload its textures) before closing the window.
         // Clean and ready to close.
-
+       
         CloseWindow();
         return 0;
     }
