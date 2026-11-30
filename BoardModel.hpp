@@ -10,24 +10,23 @@ namespace MineSweeper {
         static constexpr int BoardY = 9;
         static constexpr int bombCount = 10;
     
-        enum class GameState {
+         enum class GameState {
             Playing,
             Won,
             Lost
         };
 
         static std::array<Cell, BoardX* BoardY> CellArray;
-
+        GameState state() const;
         BoardModel();  // Constructor
 
         void reset();
 
         std::array<int, 8> getAdjacentCells(int index);
-
+        static bool debugLive;
         int countAdjacentMines(int index);
         void InitBoard();
-        GameState state() const;
-		void cellClicked(int index) const;
+		void cellClicked(int index);
         Cell cellAt(int index) const;
         bool isIDValid(int index) const;
     };

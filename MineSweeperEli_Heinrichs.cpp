@@ -19,7 +19,7 @@ namespace MineSweeper {
         {   // Open a scope to control the lifetime of our RaylibView. 
             // The View's textures must live entirely within the Window's lifetime.
             View view;
-            model.reset();
+           // model.InitBoard();
             
             while (!WindowShouldClose()) {
                 controller.handleInput(model);

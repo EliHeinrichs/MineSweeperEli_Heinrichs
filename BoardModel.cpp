@@ -3,6 +3,7 @@
 #include "raylib.h"
 #include <array>
 #include <iostream>
+#include <vector>
 
 bool contains(int arr[], int size, int value) {
     for (int i = 0; i < size; i++) {
@@ -18,6 +19,57 @@ namespace MineSweeper {
     std::array<Cell, BoardModel::BoardX* BoardModel::BoardY>
         BoardModel::CellArray{};
 
+    bool isSolved()
+    {
+
+        for (Cell cell : BoardModel::CellArray)
+        {
+            if(!cell.mine && cell.type != Cell::Type::revealed)
+            {
+                return false;
+           }
+        }
+        return true;
+    }
+
+    BoardModel::GameState BoardModel::state() const {
+        if (isSolved()) return GameState::Won;
+
+        // TODO (student): Use canMove() to detect when no legal moves remain.
+        // Check for a solution first: the solved board also has no legal moves.
+
+
+        //check to see if any viable moves are available
+
+        // iterate through all board elements and see if any can make a move, returning playing if true
+        for (Cell cell : BoardModel::CellArray)
+        {
+            if (cell.mine && cell.type == Cell::Type::revealed)
+            {
+                for (Cell updateCell : BoardModel::CellArray)
+                {
+                    if (updateCell.mine)
+                    {
+                        updateCell.SetType(Cell::Type::revealed);
+                    }
+                }
+
+                return GameState::Lost;
+            }
+        }
+
+
+        // there are no viable moves and you have lost
+
+        return GameState::Playing;
+    }
+
+    std::vector<int> cascade{};
+
+
+
+    bool BoardModel::debugLive = false;
+
     int bombIndex[BoardModel::bombCount];
       
     BoardModel::BoardModel()
@@ -27,15 +79,144 @@ namespace MineSweeper {
 
     void BoardModel::reset()
     {
+        CellArray = std::array<Cell, BoardModel::BoardX* BoardModel::BoardY>{};
+       
+       
         InitBoard();
     }
+
+    
+
+
+    void BoardModel::InitBoard()
+    {
+
+        std::array<Cell, BoardModel::BoardX* BoardModel::BoardY> newArray;
+        for (int i = 0; i < BoardModel::BoardX * BoardModel::BoardY; i++)
+        {
+            newArray[i].type = Cell::Type::hidden;
+        }
+
+        // Place mines
+        int placed = 0;
+
+        while (placed < bombCount)
+        {
+            int index = GetRandomValue(0, CellArray.size() -1);
+
+            if (!newArray[index].mine)
+            {
+                newArray[index].MakeMine();
+                placed++;
+            }
+        }
+
+        // Count adjacent mines
+
+
+        CellArray = newArray;
+        for (int i = 0; i < CellArray.size() - 1; i++)
+        {
+            if (!CellArray[i].mine)
+            {
+                CellArray[i].adjacentMines = countAdjacentMines(i);
+            }
+        }
+    }
+
+    Cell BoardModel::cellAt(int index) const
+    {
+        if (isIDValid(index))
+        {
+            return CellArray[index];
+        }
+
+        return Cell(Cell::Type::hidden);
+    }
+
+    bool BoardModel::isIDValid(int index) const
+    {
+        return index >= 0 && index < (BoardX * BoardY);
+    }
+
+
+
+
+    int BoardModel::countAdjacentMines(int index) 
+    {
+        int count = 0;
+
+        for (int adjacent : getAdjacentCells(index))
+        {
+            if (adjacent == -1)
+            {
+                continue;
+            }
+            if (CellArray[adjacent].mine)
+            { 
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+
+
+
+    void BoardModel::cellClicked(int index)
+    {
+         
+ 
+        int canCascade = 0;
+        if (CellArray[index].adjacentMines == 0 && isIDValid(index))
+        {
+            for (int cell : getAdjacentCells(index))
+            {
+                if(!CellArray[cell].mine)
+                {
+                    CellArray[cell].SetType(Cell::Type::revealed);
+                    cascade.push_back(cell);
+                }
+            }
+            canCascade = cascade.size();
+        } 
+
+        /*        while (canCascade > 0)
+        {
+            for (int indexCell : cascade)
+            {
+                for (int cell : getAdjacentCells(indexCell))
+                {
+                    if (!CellArray[cell].mine)
+                    {
+                        cascade.push_back(cell);
+                    }
+
+                }
+                cascade.erase(cascade.begin() + indexCell);
+
+            }
+            canCascade = cascade.size();
+        }*/
+
+
+        CellArray[index].type = Cell::Type::revealed;
+        
+    }
+
+    
+
     std::array<int, 8> BoardModel::getAdjacentCells(int index)
     {
         std::array<int, 8> adjacent;
-        adjacent.fill(-1);
+        adjacent.fill(index);
+        
 
         if (!isIDValid(index))
+        {
             return adjacent;
+        }
 
         int row = index / BoardX;
         int col = index % BoardX;
@@ -63,84 +244,4 @@ namespace MineSweeper {
 
         return adjacent;
     }
-
-    void BoardModel::InitBoard()
-    {
-        for (int i = 0; i < BoardX * BoardY; i++)
-        {
-            CellArray[i].type = Cell::Type::hidden;
-            CellArray[i].adjacentMines = 0;
-        }
-
-        // Place mines
-        int placed = 0;
-
-        while (placed < bombCount)
-        {
-            int index = GetRandomValue(0, BoardX * BoardY - 1);
-
-            if (!CellArray[index].mine)
-            {
-                CellArray[index].MakeMine();
-                placed++;
-            }
-        }
-
-        // Count adjacent mines
-        for (int i = 0; i < BoardX * BoardY; i++)
-        {
-            if (!CellArray[i].mine)
-            {
-                CellArray[i].adjacentMines = countAdjacentMines(i);
-            }
-        }
-    }
-
-    Cell BoardModel::cellAt(int index) const
-    {
-        if (isIDValid(index))
-            return CellArray[index];
-
-        return Cell(Cell::Type::hidden);
-    }
-
-    bool BoardModel::isIDValid(int index) const
-    {
-        return index >= 0 && index < BoardX * BoardY;
-    }
-
-
-
-
-    int BoardModel::countAdjacentMines(int index)
-    {
-        int count = 0;
-
-        for (int adjacent : getAdjacentCells(index))
-        {
-            if (adjacent == -1)
-            {
-                continue;
-            }
-            if (CellArray[adjacent].mine)
-            { 
-                count++;
-            }
-        }
-
-        return count;
-    }
-
-
-    void BoardModel::cellClicked(int index) const
-    {
-         
-        if(CellArray[index].mine)
-        {
-			state() = BoardModel::GameState::Lost;
-            return;
-        }   
-        CellArray[index].type = Cell::Type::revealed;
-    }
-
 }

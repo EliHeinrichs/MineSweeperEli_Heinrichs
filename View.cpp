@@ -42,31 +42,73 @@ namespace MineSweeper {
 			}
 			else {
 
-		
-				DrawRectangleRec(BoardLayout::cellRect(index), GRAY);
-				DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
+				if (model.cellAt(index).type == Cell::Type::revealed)
+				{
+					DrawRectangleRec(BoardLayout::cellRect(index), WHITE);
 
-				
+
+					DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
+					if (model.cellAt(index).adjacentMines > 0)
+					{
+
+						DrawText(
+							TextFormat("%d", model.cellAt(index).adjacentMines),
+							BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
+							BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+							40,
+							GetColor(model.cellAt(index).adjacentMines));
+					}
+				}
+				else {
+					DrawRectangleRec(BoardLayout::cellRect(index), GRAY);
+
+
+					DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
+				}
 		
 			}
 
-			if (model.cellAt(index).type == Cell::Type::revealed)
+			//On win or loss show all mines
+			if (model.cellAt(index).mine && model.state() != BoardModel::GameState::Playing)
 			{
 
-				DrawText(
-					TextFormat("%d", model.cellAt(index).adjacentMines),
-					BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
-					BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-					40,
-					GetColor(model.cellAt(index).adjacentMines));
+				DrawRectangleRec(BoardLayout::cellRect(index), RED);
 
 
+				DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
 			}
+
+
+
+			if (model.debugLive)
+			{
+
+	
+				if (!model.cellAt(index).mine)
+				{
+					DrawRectangleRec(BoardLayout::cellRect(index), WHITE);
+					if (model.cellAt(index).adjacentMines > 0)
+					{
+						DrawText(
+							TextFormat("%d", model.cellAt(index).adjacentMines),
+							BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
+							BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+							40,
+							GetColor(model.cellAt(index).adjacentMines));
+					}
+				}
+				else{
+					DrawRectangleRec(BoardLayout::cellRect(index), RED);
+				}
+				DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
+			}
+
+
 
 
 		}
 
-		switch (BoardModel::GameState::Playing)
+		switch (model.state())
 		{
 		case BoardModel::GameState::Playing:
 			DrawText(

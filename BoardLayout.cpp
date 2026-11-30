@@ -36,6 +36,5 @@ namespace MineSweeper {
             }
         } 
 
-        return -1;
     }
 }
