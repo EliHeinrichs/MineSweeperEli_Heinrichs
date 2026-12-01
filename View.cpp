@@ -1,7 +1,5 @@
 #include "View.hpp"
 #include "BoardLayout.hpp"
-#include "./resources/"
-
 #include <string>
 
 namespace MineSweeper {
@@ -21,16 +19,22 @@ namespace MineSweeper {
 	static constexpr float cellSize{ BoardLayout::CellSize };
 	static constexpr  float left{ BoardLayout::Left };
 	
-	static Texture2D hiddenTexture;
-	static Texture2D revealedTexture;
+	Texture2D View::hiddenTexture{};
+	Texture2D View::revealedTexture{};
+	Texture2D View::bombTexture{};
+	Texture2D View::flagTexture{};
+	Texture2D View::questionTexture{};
 
 	void View::setupTextures()
 	{
 		 hiddenTexture = { LoadTexture("resources/tile_Hidden.png") };
 		 revealedTexture = { LoadTexture("resources/tile_Revealed.png") };
+		 bombTexture = { LoadTexture("resources/tile_Bomb.png") };
+		 flagTexture = { LoadTexture("resources/tile_Flag.png") };
+		 questionTexture = { LoadTexture("resources/tile_Question.png") };
 	}
 
-	void unloadTextures()
+	void View::unloadTextures()
 	{
 		UnloadTexture(hiddenTexture);
 		UnloadTexture(revealedTexture);
@@ -47,89 +51,59 @@ namespace MineSweeper {
 		//this draws a rect for each index of board size, these are the outlines for the toads and frogs
 		for (int index{ 0 }; index < BoardModel::CellArray.size(); ++index) {
 
-
 			// check with the layout to see if the mouse is hovering this indexes rect, then draw a red or black rect accordingly
 
+			Rectangle sourceRec = { 0.0f, 0.0f,  800.0f,  800.0f };
+			Rectangle destRec = BoardLayout::cellRect(index);
+
+			Vector2 origin = { (float)destRec.width / 800, (float)destRec.height / 800 };
+			DrawTexturePro(SetTile(model, index), sourceRec, destRec, origin, 0, WHITE);
+
+			if (model.cellAt(index).adjacentMines > 0 && model.cellAt(index).type == Cell::Type::revealed)
+			{
+				
+				DrawText(
+					TextFormat("%d", model.cellAt(index).adjacentMines),
+					BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.6,
+					BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
+					40,
+					GetColor(model.cellAt(index).adjacentMines));
+
+			}
+
+		
+			
 
 			if (BoardLayout::cellAt(GetMousePosition()) == index)
 			{
-				DrawRectangleRec(BoardLayout::cellRect(index), RED);
-				DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, RED);
-			}
-			else {
-
-				if (model.cellAt(index).type == Cell::Type::revealed)
-				{
-					//DrawRectangleRec(BoardLayout::cellRect(index), WHITE);
-					Rectangle sourceRec = { 0.0f, 0.0f,  800.0f,  800.0f };
-					Rectangle destRec = BoardLayout::cellRect(index);
-				
-					Vector2 origin = { (float)destRec.width / 2, (float)destRec.height / 2 };
-
-					DrawTexturePro(hiddenTexture, sourceRec, destRec, origin, 0, WHITE);
-
-					//DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
-
-
-					if (model.cellAt(index).adjacentMines > 0)
-					{
-
-						DrawText(
-							TextFormat("%d", model.cellAt(index).adjacentMines),
-							BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
-							BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-							40,
-							GetColor(model.cellAt(index).adjacentMines));
-					}
-				}
-				else {
-					DrawRectangleRec(BoardLayout::cellRect(index), GRAY);
-
-
-					DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
-				}
-		
-			}
-
-			//On win or loss show all mines
-			if (model.cellAt(index).mine && model.state() != BoardModel::GameState::Playing)
-			{
-
-				DrawRectangleRec(BoardLayout::cellRect(index), RED);
-
-
-				DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
+				DrawRectangleRec(BoardLayout::cellRect(index), { 0, 200, 0, 128 });
 			}
 
 
 
 			if (model.debugLive)
 			{
-
-	
-				if (!model.cellAt(index).mine)
+				if (model.cellAt(index).mine)
 				{
-					DrawRectangleRec(BoardLayout::cellRect(index), WHITE);
+					DrawTexturePro(bombTexture, sourceRec, destRec, origin, 0, WHITE);
+				}
+				else {
+					DrawTexturePro(revealedTexture, sourceRec, destRec, origin, 0, WHITE);
 					if (model.cellAt(index).adjacentMines > 0)
 					{
+
 						DrawText(
 							TextFormat("%d", model.cellAt(index).adjacentMines),
-							BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.7,
+							BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.6,
 							BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
 							40,
 							GetColor(model.cellAt(index).adjacentMines));
+
 					}
 				}
-				else{
-					DrawRectangleRec(BoardLayout::cellRect(index), RED);
-				}
-				DrawRectangleLinesEx(BoardLayout::cellRect(index), 2, BLACK);
 			}
-
-
-
-
 		}
+
 
 		switch (model.state())
 		{
@@ -161,6 +135,32 @@ namespace MineSweeper {
 
 
 	} 
+
+
+
+	Texture2D View::SetTile(const BoardModel& model, int tile)
+	{
+		switch (model.cellAt(tile).type)
+		{
+		case Cell::Type::flagged:
+			return flagTexture;
+			break;
+		case Cell::Type::question:
+			return questionTexture;
+			break;
+		case Cell::Type::hidden:
+			return hiddenTexture;
+			break;
+		}
+
+		//On win or loss show all mines
+		if (model.cellAt(tile).mine && model.state() != BoardModel::GameState::Playing)
+		{
+			return bombTexture;
+		}
+
+		return revealedTexture;
+	}
 
 	Color View::GetColor(int dispNumber)
 	{

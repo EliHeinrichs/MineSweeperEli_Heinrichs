@@ -32,40 +32,8 @@ namespace MineSweeper {
         return true;
     }
 
-    BoardModel::GameState BoardModel::state() const {
-        if (isSolved()) return GameState::Won;
-
-        // TODO (student): Use canMove() to detect when no legal moves remain.
-        // Check for a solution first: the solved board also has no legal moves.
-
-
-        //check to see if any viable moves are available
-
-        // iterate through all board elements and see if any can make a move, returning playing if true
-        for (Cell cell : BoardModel::CellArray)
-        {
-            if (cell.mine && cell.type == Cell::Type::revealed)
-            {
-                for (Cell updateCell : BoardModel::CellArray)
-                {
-                    if (updateCell.mine)
-                    {
-                        updateCell.SetType(Cell::Type::revealed);
-                    }
-                }
-
-                return GameState::Lost;
-            }
-        }
-
-
-        // there are no viable moves and you have lost
-
-        return GameState::Playing;
-    }
-
     std::vector<int> cascade{};
-
+    std::vector<int> visited{};
 
 
     bool BoardModel::debugLive = false;
@@ -86,7 +54,57 @@ namespace MineSweeper {
     }
 
     
+    BoardModel::GameState BoardModel::state() const {
+        if (isSolved())
+        {
+            for (Cell cell : BoardModel::CellArray)
+            {
+                if (cell.mine)
+                {
+                    cell.SetType(Cell::Type::flagged);
+                }
+      
+            }
+            return GameState::Won;
+        }
+        // TODO (student): Use canMove() to detect when no legal moves remain.
+        // Check for a solution first: the solved board also has no legal moves.
 
+
+        //check to see if any viable moves are available
+
+        // iterate through all board elements and see if any can make a move, returning playing if true
+        for (Cell cell : BoardModel::CellArray)
+        {
+            if (cell.mine && cell.type == Cell::Type::revealed)
+            {
+                // mark this cell for add on kill
+                for (Cell updateCell : BoardModel::CellArray)
+                {
+                    if (updateCell.mine && updateCell.type != Cell::Type::flagged)
+                    {
+                        updateCell.SetType(Cell::Type::revealed);
+                    }
+                    else
+                    {
+                        if (updateCell.mine)
+                        {
+                            // highlight missplaced
+                        }
+                    }
+
+
+                }
+
+                return GameState::Lost;
+            }
+        }
+
+
+        // there are no viable moves and you have lost
+
+        return GameState::Playing;
+    }
 
     void BoardModel::InitBoard()
     {
@@ -163,43 +181,50 @@ namespace MineSweeper {
 
 
 
+    void BoardModel::cascadeZeros(int index)
+    {
+ 
+   
+        cascade.push_back(index);
+
+        while (!cascade.empty())
+        {
+            int current = cascade[0];
+            CellArray[current].SetType(Cell::Type::revealed);
+
+            if (!CellArray[current].mine)
+            {
+                continue;
+            }
+
+           
+
+            for (int cell : getAdjacentCells(index))
+            {
+                CellArray[cell].SetType(Cell::Type::revealed);
+            }
+            cascade.clear();
+        }
+
+        std::cout << "Stopped Cascade";
+    }
 
     void BoardModel::cellClicked(int index)
     {
          
  
-        int canCascade = 0;
         if (CellArray[index].adjacentMines == 0 && isIDValid(index))
         {
             for (int cell : getAdjacentCells(index))
             {
                 if(!CellArray[cell].mine)
                 {
-                    CellArray[cell].SetType(Cell::Type::revealed);
-                    cascade.push_back(cell);
+                    //cascadeZeros(cell);
+          
                 }
             }
-            canCascade = cascade.size();
+      
         } 
-
-        /*        while (canCascade > 0)
-        {
-            for (int indexCell : cascade)
-            {
-                for (int cell : getAdjacentCells(indexCell))
-                {
-                    if (!CellArray[cell].mine)
-                    {
-                        cascade.push_back(cell);
-                    }
-
-                }
-                cascade.erase(cascade.begin() + indexCell);
-
-            }
-            canCascade = cascade.size();
-        }*/
-
 
         CellArray[index].type = Cell::Type::revealed;
         

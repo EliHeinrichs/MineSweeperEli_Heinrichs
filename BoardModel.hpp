@@ -8,7 +8,7 @@ namespace MineSweeper {
     public:
         static constexpr int BoardX = 9;
         static constexpr int BoardY = 9;
-        static constexpr int bombCount = 10;
+        static constexpr int bombCount = 78;
     
          enum class GameState {
             Playing,
@@ -20,6 +20,7 @@ namespace MineSweeper {
         GameState state() const;
         BoardModel();  // Constructor
 
+   
         void reset();
 
         std::array<int, 8> getAdjacentCells(int index);
@@ -29,6 +30,7 @@ namespace MineSweeper {
 		void cellClicked(int index);
         Cell cellAt(int index) const;
         bool isIDValid(int index) const;
+        void cascadeZeros(int index);
     };
     int bombIndex[];
 

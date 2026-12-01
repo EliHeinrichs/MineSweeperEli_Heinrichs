@@ -18,5 +18,25 @@ namespace MineSweeper {
 	{
 		mine = true;
 	}
+
+    void Cell::SetFlag()
+    {
+        if (type != Type::revealed)
+        {
+            switch (type)
+            {
+            case Type::hidden:
+                SetType(Cell::Type::flagged);
+                break;
+            case Type::flagged:
+                SetType(Cell::Type::question);
+                break;
+            case Type::question:
+                SetType(Cell::Type::hidden);
+                break;
+            
+            }
+        }
+    }
    
 }

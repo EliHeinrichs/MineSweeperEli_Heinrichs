@@ -6,14 +6,22 @@ namespace MineSweeper {
     class View : public IView {
     public:
 
+        static Texture2D hiddenTexture;
+        static Texture2D revealedTexture;
+        static Texture2D bombTexture;
+        static Texture2D flagTexture;
+        static Texture2D questionTexture;
+
         // public variables for game visual margins
+
+
 
 
         /** @brief Render the current model using already loaded resources. */
         void draw(const BoardModel& model) override;
         static Color GetColor(int dispNumber);
-        static  Texture2D hiddenTexture;
-        static  Texture2D revealedTexture;
+   
+        Texture2D SetTile(const BoardModel& model,int tile);
         void setupTextures();
         void unloadTextures();
         /** @brief Window width in pixels, available before view construction. */

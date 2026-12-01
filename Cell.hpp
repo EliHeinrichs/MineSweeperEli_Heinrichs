@@ -23,6 +23,8 @@ namespace MineSweeper {
 
         void SetMineCount(int amount);
         void SetType(Type type);
+
+        void SetFlag();
         void MakeMine();
 
     };

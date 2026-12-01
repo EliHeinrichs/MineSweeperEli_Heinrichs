@@ -48,23 +48,7 @@ namespace MineSweeper {
 			 {
 				 int cell = BoardLayout::cellAt(GetMousePosition());
 
-				 switch (model.CellArray[cell].type)
-				 {
-				     case Cell::Type::hidden:
-						 model.CellArray[cell].SetType(Cell::Type::flagged);
-					    break;
-					case Cell::Type::flagged:
-						model.CellArray[cell].SetType(Cell::Type::question);
-						break;
-					case Cell::Type::question:
-						model.CellArray[cell].SetType(Cell::Type::hidden);
-						break;
-				 }
-
-
-
-
-
+				 model.CellArray[cell].SetFlag();
 				 //	model.tryMove(*cell);
 
 
