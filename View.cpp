@@ -24,6 +24,11 @@ namespace MineSweeper {
 	Texture2D View::bombTexture{};
 	Texture2D View::flagTexture{};
 	Texture2D View::questionTexture{};
+	Texture2D View::smileyFace{};
+	Texture2D View::shockedFace{};
+	Texture2D View::deadFace{};
+
+	Texture2D activeFace = View::smileyFace;
 
 	void View::setupTextures()
 	{
@@ -32,6 +37,9 @@ namespace MineSweeper {
 		 bombTexture = { LoadTexture("resources/tile_Bomb.png") };
 		 flagTexture = { LoadTexture("resources/tile_Flag.png") };
 		 questionTexture = { LoadTexture("resources/tile_Question.png") };
+		 smileyFace = { LoadTexture("resources/smile_Face.png") };
+		 shockedFace = { LoadTexture("resources/shocked_Face.png") };
+		 deadFace = { LoadTexture("resources/skull_Face.png") };
 	}
 
 	void View::unloadTextures()
@@ -39,14 +47,18 @@ namespace MineSweeper {
 		UnloadTexture(hiddenTexture);
 		UnloadTexture(revealedTexture);
 	}
-
+	
 	void View::draw(const BoardModel& model) {
 		ClearBackground(RAYWHITE);
 
-		// title text
+		// title tex
 		DrawText("MineSweeper", 20, 0, 40, DARKGRAY);
+		Rectangle sourceRec = { 0.0f, 0.0f,  800.0f,  800.0f };
+		Rectangle destRec = { (left + BoardModel::BoardX * cellSize / 2) - cellSize / 2, 0 ,cellSize,cellSize };
 
-
+		Vector2 origin = { (float)destRec.width / 800, (float)destRec.height / 800 };
+		DrawTexturePro(activeFace, sourceRec, destRec, origin, 0, WHITE);
+		DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), 20, BoardLayout::CellSize /2, 30, DARKGRAY);
 
 		//this draws a rect for each index of board size, these are the outlines for the toads and frogs
 		for (int index{ 0 }; index < BoardModel::CellArray.size(); ++index) {
@@ -105,9 +117,12 @@ namespace MineSweeper {
 		}
 
 
+
 		switch (model.state())
 		{
 		case BoardModel::GameState::Playing:
+	
+			activeFace = View::smileyFace;
 			DrawText(
 				"Avoid The Mines!",
 				left  - BoardModel::BoardX /2,
@@ -115,6 +130,7 @@ namespace MineSweeper {
 				40,
 				BLACK);
 			break;
+			activeFace = View::shockedFace;
 		case BoardModel::GameState::Won:
 			DrawText(
 				"You Won",
@@ -124,6 +140,7 @@ namespace MineSweeper {
 				BLACK);
 			break;
 		case BoardModel::GameState::Lost:
+			activeFace = View::deadFace;
 			DrawText(
 				"You Lose",
 				left - BoardModel::BoardX / 2,
@@ -158,8 +175,8 @@ namespace MineSweeper {
 		{
 			return bombTexture;
 		}
-
-		return revealedTexture;
+		
+    	return revealedTexture;
 	}
 
 	Color View::GetColor(int dispNumber)

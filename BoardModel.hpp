@@ -8,7 +8,7 @@ namespace MineSweeper {
     public:
         static constexpr int BoardX = 9;
         static constexpr int BoardY = 9;
-        static constexpr int bombCount = 78;
+        static constexpr int bombCount = 10;
     
          enum class GameState {
             Playing,
@@ -19,7 +19,9 @@ namespace MineSweeper {
         static std::array<Cell, BoardX* BoardY> CellArray;
         GameState state() const;
         BoardModel();  // Constructor
-
+        static int leftClicks;
+        static int rightClicks;
+        static float timer;
    
         void reset();
 

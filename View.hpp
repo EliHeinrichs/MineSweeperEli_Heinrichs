@@ -11,6 +11,9 @@ namespace MineSweeper {
         static Texture2D bombTexture;
         static Texture2D flagTexture;
         static Texture2D questionTexture;
+        static Texture2D smileyFace;
+        static Texture2D shockedFace;
+        static Texture2D deadFace;
 
         // public variables for game visual margins
 

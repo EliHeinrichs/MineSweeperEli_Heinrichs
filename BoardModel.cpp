@@ -28,12 +28,16 @@ namespace MineSweeper {
             {
                 return false;
            }
-        }
+        } 
         return true;
     }
 
     std::vector<int> cascade{};
     std::vector<int> visited{};
+
+    int BoardModel::leftClicks = 0;
+    int BoardModel::rightClicks = 0;
+    static float timer;
 
 
     bool BoardModel::debugLive = false;

@@ -37,4 +37,11 @@ namespace MineSweeper {
         } 
 
     }
+
+	bool BoardLayout::hitFace(Vector2 point)
+	{
+
+		Rectangle faceRect = { Left + (BoardModel::BoardX * CellSize / 2) - CellSize / 2, Top - CellSize, CellSize, CellSize };
+		return CheckCollisionPointRec(point, faceRect);
+	}
 }
