@@ -18,6 +18,10 @@ namespace MineSweeper {
 	{
 		mine = true;
 	}
+    void Cell::BlewUp()
+    {
+        exploded = true;
+    }
 
     void Cell::SetFlag()
     {

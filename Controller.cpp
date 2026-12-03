@@ -37,8 +37,6 @@ namespace MineSweeper {
 				 model.cellClicked(cell);
 
 
-				 //	model.tryMove(*cell);
-
 
 				 std::cout << cell;
 
@@ -48,8 +46,7 @@ namespace MineSweeper {
 			 {
 				 int cell = BoardLayout::cellAt(GetMousePosition());
 
-				 model.CellArray[cell].SetFlag();
-				 //	model.tryMove(*cell);
+				 model.cellFlagged(cell);
 
 
 

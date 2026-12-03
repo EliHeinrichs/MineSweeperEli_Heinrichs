@@ -22,6 +22,7 @@ namespace MineSweeper {
         static int leftClicks;
         static int rightClicks;
         static float timer;
+        static int mineCounter;
    
         void reset();
 
@@ -29,7 +30,9 @@ namespace MineSweeper {
         static bool debugLive;
         int countAdjacentMines(int index);
         void InitBoard();
+
 		void cellClicked(int index);
+        void cellFlagged(int index);
         Cell cellAt(int index) const;
         bool isIDValid(int index) const;
         void cascadeReveal(int index);

@@ -37,7 +37,8 @@ namespace MineSweeper {
 
     int BoardModel::leftClicks = 0;
     int BoardModel::rightClicks = 0;
-    static float timer;
+    float BoardModel::timer;
+    int BoardModel::mineCounter;
 
 
     bool BoardModel::debugLive = false;
@@ -53,10 +54,14 @@ namespace MineSweeper {
     {
         CellArray = std::array<Cell, BoardModel::BoardX* BoardModel::BoardY>{};
        
+        leftClicks = 0;
+        rightClicks = 0;
        
         InitBoard();
     }
-    
+
+
+
     BoardModel::GameState BoardModel::state() const {
         if (isSolved())
         {
@@ -68,22 +73,24 @@ namespace MineSweeper {
 
         //check to see if any viable moves are available
 
-        // iterate through all board elements and see if any can make a move, returning playing if true
-        for (Cell cell : BoardModel::CellArray)
+      
+        for (Cell cell : CellArray)
         {
             if (cell.mine && cell.type == Cell::Type::revealed)
             {
+
                 // mark this cell for add on kill
-                for (Cell updateCell : BoardModel::CellArray)
+                for (Cell updateCell : CellArray)
                 {
                     if (updateCell.mine && updateCell.type != Cell::Type::flagged)
                     {
                         updateCell.SetType(Cell::Type::revealed);
+                
                     }
 
 
                 }
-
+           
                 return GameState::Lost;
             }
         }
@@ -208,17 +215,42 @@ namespace MineSweeper {
 
     void BoardModel::cellClicked(int index)
     {
-         
+        leftClicks++;
  
         if (CellArray[index].adjacentMines == 0 && isIDValid(index) && !CellArray[index].mine)
         {
 
 
             cascadeReveal(index);
-      
+        
         } 
+        if (CellArray[index].mine)
+        {
+            CellArray[index].BlewUp();
+        }
 
-            CellArray[index].type = Cell::Type::revealed;
+        CellArray[index].type = Cell::Type::revealed;
+
+    }
+
+    void BoardModel::cellFlagged(int index)
+    {
+        rightClicks++;
+        CellArray[index].SetFlag();
+
+   
+        mineCounter = bombCount;
+        for (Cell updateCell : BoardModel::CellArray)
+        {
+            if (updateCell.mine && updateCell.type == Cell::Type::flagged)
+            {
+                mineCounter--;
+
+            }
+
+        }
+
+
 
     }
 

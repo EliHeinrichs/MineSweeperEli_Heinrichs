@@ -13,6 +13,7 @@ namespace MineSweeper {
         int adjacentMines = {0};
         Type type;
         bool mine = false;
+        bool exploded = false;
 
 
         Cell(Type type = Type::hidden)
@@ -23,7 +24,7 @@ namespace MineSweeper {
 
         void SetMineCount(int amount);
         void SetType(Type type);
-
+        void BlewUp();
         void SetFlag();
         void MakeMine();
 

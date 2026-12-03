@@ -60,7 +60,7 @@ namespace MineSweeper {
 
 		Vector2 origin = { (float)destRec.width / 800, (float)destRec.height / 800 };
 		DrawTexturePro(activeFace, sourceRec, destRec, origin, 0, WHITE);
-		DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), 20, BoardLayout::CellSize /2, 30, DARKGRAY);
+	
 
 		//this draws a rect for each index of board size, these are the outlines for the toads and frogs
 		for (int index{ 0 }; index < BoardModel::CellArray.size(); ++index) {
@@ -87,15 +87,25 @@ namespace MineSweeper {
 
 		
 			
-
 			if (BoardLayout::cellAt(GetMousePosition()) == index)
 			{
 				DrawRectangleRec(BoardLayout::cellRect(index), { 0, 200, 0, 128 });
 			}
 
 
-			if (model.state() == BoardModel::GameState::Won  && model.cellAt(index).mine)
+
+
+
+			if (model.state() == BoardModel::GameState::Won && model.cellAt(index).mine)
 			{
+				activeFace = View::smileyFace;
+				DrawText(
+					"You Won",
+					left - BoardModel::BoardX / 2,
+					top + BoardModel::BoardY * cellSize + cellSize / 2,
+					40,
+					BLACK);
+
 				model.CellArray[index].SetType(Cell::Type::flagged);
 		
 			}
@@ -105,6 +115,8 @@ namespace MineSweeper {
 				{
 
 					model.CellArray[index].SetType(Cell::Type::revealed);
+
+
 				}
 				else {
 					if (model.cellAt(index).type == Cell::Type::flagged)
@@ -113,7 +125,30 @@ namespace MineSweeper {
 						DrawRectangleRec(BoardLayout::cellRect(index), { 255, 0, 0, 175 });
 					}
 				}
+				activeFace = View::deadFace;
+				DrawText(
+					"You Lose",
+					left - BoardModel::BoardX / 2,
+					top + BoardModel::BoardY * cellSize + cellSize / 2,
+					40,
+					BLACK);
+				
+				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left + BoardModel::BoardX  * cellSize /3, top + BoardModel::BoardY * cellSize + cellSize / 1.8, 30, DARKGRAY);
+				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + BoardModel::BoardX * cellSize/ 1.5, top + BoardModel::BoardY * cellSize + cellSize / 1.8, 30, DARKGRAY);
 			}
+			else if (model.state() == BoardModel::GameState::Playing) {
+
+				activeFace = View::shockedFace;
+				DrawText(
+					"Avoid The Mines!",
+					left - BoardModel::BoardX / 2,
+					top + BoardModel::BoardY * cellSize + cellSize / 2,
+					40,
+					BLACK);
+			}
+
+
+
 
 
 			if (model.debugLive)
@@ -126,7 +161,6 @@ namespace MineSweeper {
 					DrawTexturePro(revealedTexture, sourceRec, destRec, origin, 0, WHITE);
 					if (model.cellAt(index).adjacentMines > 0)
 					{
-
 						DrawText(
 							TextFormat("%d", model.cellAt(index).adjacentMines),
 							BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.6,
@@ -137,41 +171,11 @@ namespace MineSweeper {
 					}
 				}
 			}
-		}
 
-
-
-		switch (model.state())
-		{
-		case BoardModel::GameState::Playing:
-	
-			activeFace = View::shockedFace;
-			DrawText(
-				"Avoid The Mines!",
-				left  - BoardModel::BoardX /2,
-				top  + BoardModel::BoardY  * cellSize + cellSize /2,
-				40,
-				BLACK);
-			break;
-		case BoardModel::GameState::Won:
-			activeFace = View::smileyFace;
-			DrawText(
-				"You Won",
-				left - BoardModel::BoardX / 2,
-				top + BoardModel::BoardY * cellSize + cellSize / 2,
-				40,
-				BLACK);
-	
-			break;
-		case BoardModel::GameState::Lost:
-			activeFace = View::deadFace;
-			DrawText(
-				"You Lose",
-				left - BoardModel::BoardX / 2,
-				top + BoardModel::BoardY * cellSize + cellSize / 2,
-				40,
-				BLACK);
-			break;
+			if (model.cellAt(index).exploded)
+			{
+				DrawRectangleRec(BoardLayout::cellRect(index), { 255, 128, 0, 128 });
+			}
 		}
 
 
