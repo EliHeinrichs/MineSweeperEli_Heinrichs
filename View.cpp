@@ -87,7 +87,7 @@ namespace MineSweeper {
 
 			// check with the layout to see if the mouse is hovering this indexes rect, then draw a red or black rect accordingly
 
-			Rectangle sourceRec = { 0.0f, 0.0f,  800.0f,  800.0f };
+			Rectangle sourceRec = { 0.0f, 0.0f,  cellSize * 10, cellSize * 10 };
 			Rectangle destRec = BoardLayout::cellRect(index);
 
 			Vector2 origin = { (float)destRec.width / 800, (float)destRec.height / 800 };

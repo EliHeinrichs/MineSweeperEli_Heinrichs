@@ -7,12 +7,19 @@ namespace MineSweeper {
     class BoardLayout {
     public:
         static constexpr float CellSize = 80.0f;
-        static constexpr float Left = 50.0f;
+        static constexpr float Left = 100.0f;
         static constexpr float Top = 100.0f;
 
         static Rectangle board();
         static Rectangle cellRect(int index);
         static int cellAt(Vector2 point);
 		static void hitFace(Vector2 point, BoardModel& model);
+    };
+
+    struct Setup
+    {
+        static constexpr float CellSize = 80.0f;
+        static constexpr int BoardX = 8;
+        static constexpr int BoardY = 8;
     };
 }
