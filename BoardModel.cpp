@@ -5,14 +5,7 @@
 #include <iostream>
 #include <vector>
 
-bool contains(int arr[], int size, int value) {
-    for (int i = 0; i < size; i++) {
-        if (arr[i] == value) {
-            return true;
-        }
-    }
-    return false;
-}
+
 namespace MineSweeper {
 
 
@@ -38,7 +31,7 @@ namespace MineSweeper {
     int BoardModel::leftClicks = 0;
     int BoardModel::rightClicks = 0;
     float BoardModel::timer;
-    int BoardModel::mineCounter;
+    int BoardModel::mineCounter = 10;
 
 
     bool BoardModel::debugLive = false;
@@ -56,6 +49,8 @@ namespace MineSweeper {
        
         leftClicks = 0;
         rightClicks = 0;
+        timer = 0;
+        mineCounter = bombCount;
        
         InitBoard();
     }
@@ -87,14 +82,11 @@ namespace MineSweeper {
                         updateCell.SetType(Cell::Type::revealed);
                 
                     }
-
-
                 }
            
                 return GameState::Lost;
             }
         }
-
 
         // there are no viable moves and you have lost
 
@@ -174,31 +166,53 @@ namespace MineSweeper {
         return count;
     }
 
+    float elapsedTime = 0.0f;
+    float timer = 0.0f;
+    int counter = 0;
+
+    int BoardModel::CountDown(BoardModel::GameState state)
+    {
+        if (leftClicks > 0 && state == GameState::Playing)
+        {
+
+            float dt = GetFrameTime();
+            elapsedTime += dt;
+            timer += dt;
+
+            if (timer >= 1.0f)
+            {
+                timer -= 1.0f;
+                return counter++;
+            }
+        }
+        return counter;
+    }
+
 
 
     void BoardModel::cascadeReveal(int index)
     {
-        // Ignore invalid indexes
+
         if (!isIDValid(index))
         {
             return;
         }
 
-        // Don't reveal cells that are already revealed, flagged, or mines
+
         if (CellArray[index].type != Cell::Type::hidden)
         {
             return;
         }
 
-        // Reveal this cell
+
         CellArray[index].SetType(Cell::Type::revealed);
 
-        // If this cell has a number, stop cascading from it
+
         if (CellArray[index].adjacentMines > 0)
         {
             return;
         }
-        // If it's a zero, reveal all surrounding cells
+
         for (int adjacent : getAdjacentCells(index))
         {
             if (adjacent == -1)
@@ -249,9 +263,6 @@ namespace MineSweeper {
             }
 
         }
-
-
-
     }
 
     

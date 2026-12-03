@@ -54,15 +54,33 @@ namespace MineSweeper {
 		ClearBackground(RAYWHITE);
 
 		// title tex
-		DrawText("MineSweeper", 20, 0, 40, DARKGRAY);
+		DrawText("MineSweeper", 4, 0, 20, DARKGRAY);
+
+
+
 		Rectangle sourceRec = { 0.0f, 0.0f,  800.0f,  800.0f };
 		Rectangle destRec = { (left + BoardModel::BoardX * cellSize / 2) - cellSize / 2, 0 ,cellSize,cellSize };
 
 		Vector2 origin = { (float)destRec.width / 800, (float)destRec.height / 800 };
 		DrawTexturePro(activeFace, sourceRec, destRec, origin, 0, WHITE);
-	
 
-		//this draws a rect for each index of board size, these are the outlines for the toads and frogs
+		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) + cellSize / 1.1, cellSize / 4,
+			cellSize * 2,
+			cellSize/1.5}, LIGHTGRAY);
+
+		DrawText(TextFormat("Time: %d", model.CountDown(model.state())), 
+			(left + BoardModel::BoardX * cellSize / 2) + cellSize, cellSize/ 3, 40, DARKGRAY);
+
+		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.1 ,
+			cellSize /3.1 ,
+			cellSize *2.3 , cellSize/1.75 }, 
+			LIGHTGRAY);
+
+		DrawText(TextFormat("Mines: %d", model.mineCounter), (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3, cellSize / 3, 40, DARKGRAY);
+
+
+
+
 		for (int index{ 0 }; index < BoardModel::CellArray.size(); ++index) {
 
 			// check with the layout to see if the mouse is hovering this indexes rect, then draw a red or black rect accordingly
@@ -99,7 +117,7 @@ namespace MineSweeper {
 			if (model.state() == BoardModel::GameState::Won && model.cellAt(index).mine)
 			{
 				activeFace = View::smileyFace;
-				DrawText(
+				DrawText(  
 					"You Won",
 					left - BoardModel::BoardX / 2,
 					top + BoardModel::BoardY * cellSize + cellSize / 2,

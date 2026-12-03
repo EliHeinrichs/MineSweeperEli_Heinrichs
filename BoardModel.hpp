@@ -30,7 +30,7 @@ namespace MineSweeper {
         static bool debugLive;
         int countAdjacentMines(int index);
         void InitBoard();
-
+        static int CountDown(BoardModel::GameState state);
 		void cellClicked(int index);
         void cellFlagged(int index);
         Cell cellAt(int index) const;
