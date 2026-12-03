@@ -30,6 +30,8 @@ namespace MineSweeper {
 
 	Texture2D activeFace = View::smileyFace;
 
+
+
 	void View::setupTextures()
 	{
 		 hiddenTexture = { LoadTexture("resources/tile_Hidden.png") };
@@ -37,8 +39,8 @@ namespace MineSweeper {
 		 bombTexture = { LoadTexture("resources/tile_Bomb.png") };
 		 flagTexture = { LoadTexture("resources/tile_Flag.png") };
 		 questionTexture = { LoadTexture("resources/tile_Question.png") };
-		 smileyFace = { LoadTexture("resources/smile_Face.png") };
-		 shockedFace = { LoadTexture("resources/shocked_Face.png") };
+		 shockedFace = { LoadTexture("resources/smile_Face.png") };
+		 smileyFace = { LoadTexture("resources/shock_Face.png") };
 		 deadFace = { LoadTexture("resources/skull_Face.png") };
 	}
 
@@ -92,6 +94,27 @@ namespace MineSweeper {
 			}
 
 
+			if (model.state() == BoardModel::GameState::Won  && model.cellAt(index).mine)
+			{
+				model.CellArray[index].SetType(Cell::Type::flagged);
+		
+			}
+			else if (model.state() == BoardModel::GameState::Lost)
+			{
+				if( model.cellAt(index).mine)
+				{
+
+					model.CellArray[index].SetType(Cell::Type::revealed);
+				}
+				else {
+					if (model.cellAt(index).type == Cell::Type::flagged)
+					{
+
+						DrawRectangleRec(BoardLayout::cellRect(index), { 255, 0, 0, 175 });
+					}
+				}
+			}
+
 
 			if (model.debugLive)
 			{
@@ -122,7 +145,7 @@ namespace MineSweeper {
 		{
 		case BoardModel::GameState::Playing:
 	
-			activeFace = View::smileyFace;
+			activeFace = View::shockedFace;
 			DrawText(
 				"Avoid The Mines!",
 				left  - BoardModel::BoardX /2,
@@ -130,14 +153,15 @@ namespace MineSweeper {
 				40,
 				BLACK);
 			break;
-			activeFace = View::shockedFace;
 		case BoardModel::GameState::Won:
+			activeFace = View::smileyFace;
 			DrawText(
 				"You Won",
 				left - BoardModel::BoardX / 2,
 				top + BoardModel::BoardY * cellSize + cellSize / 2,
 				40,
 				BLACK);
+	
 			break;
 		case BoardModel::GameState::Lost:
 			activeFace = View::deadFace;
@@ -168,11 +192,13 @@ namespace MineSweeper {
 		case Cell::Type::hidden:
 			return hiddenTexture;
 			break;
+
 		}
 
 		//On win or loss show all mines
 		if (model.cellAt(tile).mine && model.state() != BoardModel::GameState::Playing)
 		{
+			
 			return bombTexture;
 		}
 		

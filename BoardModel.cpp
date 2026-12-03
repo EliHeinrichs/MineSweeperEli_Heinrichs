@@ -56,19 +56,10 @@ namespace MineSweeper {
        
         InitBoard();
     }
-
     
     BoardModel::GameState BoardModel::state() const {
         if (isSolved())
         {
-            for (Cell cell : BoardModel::CellArray)
-            {
-                if (cell.mine)
-                {
-                    cell.SetType(Cell::Type::flagged);
-                }
-      
-            }
             return GameState::Won;
         }
         // TODO (student): Use canMove() to detect when no legal moves remain.
@@ -88,13 +79,6 @@ namespace MineSweeper {
                     if (updateCell.mine && updateCell.type != Cell::Type::flagged)
                     {
                         updateCell.SetType(Cell::Type::revealed);
-                    }
-                    else
-                    {
-                        if (updateCell.mine)
-                        {
-                            // highlight missplaced
-                        }
                     }
 
 
@@ -185,53 +169,57 @@ namespace MineSweeper {
 
 
 
-    void BoardModel::cascadeZeros(int index)
+    void BoardModel::cascadeReveal(int index)
     {
- 
-   
-        cascade.push_back(index);
-
-        while (!cascade.empty())
+        // Ignore invalid indexes
+        if (!isIDValid(index))
         {
-            int current = cascade[0];
-            CellArray[current].SetType(Cell::Type::revealed);
+            return;
+        }
 
-            if (!CellArray[current].mine)
+        // Don't reveal cells that are already revealed, flagged, or mines
+        if (CellArray[index].type != Cell::Type::hidden)
+        {
+            return;
+        }
+
+        // Reveal this cell
+        CellArray[index].SetType(Cell::Type::revealed);
+
+        // If this cell has a number, stop cascading from it
+        if (CellArray[index].adjacentMines > 0)
+        {
+            return;
+        }
+        // If it's a zero, reveal all surrounding cells
+        for (int adjacent : getAdjacentCells(index))
+        {
+            if (adjacent == -1)
             {
                 continue;
             }
 
-           
-
-            for (int cell : getAdjacentCells(index))
+            if (CellArray[adjacent].type == Cell::Type::hidden)
             {
-                CellArray[cell].SetType(Cell::Type::revealed);
+                cascadeReveal(adjacent);
             }
-            cascade.clear();
         }
-
-        std::cout << "Stopped Cascade";
     }
 
     void BoardModel::cellClicked(int index)
     {
          
  
-        if (CellArray[index].adjacentMines == 0 && isIDValid(index))
+        if (CellArray[index].adjacentMines == 0 && isIDValid(index) && !CellArray[index].mine)
         {
-            for (int cell : getAdjacentCells(index))
-            {
-                if(!CellArray[cell].mine)
-                {
-                    //cascadeZeros(cell);
-          
-                }
-            }
+
+
+            cascadeReveal(index);
       
         } 
 
-        CellArray[index].type = Cell::Type::revealed;
-        
+            CellArray[index].type = Cell::Type::revealed;
+
     }
 
     

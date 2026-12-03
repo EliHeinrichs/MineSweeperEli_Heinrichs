@@ -8,7 +8,7 @@ namespace MineSweeper {
             question,
             hidden,
             revealed,
-            flagged
+            flagged,
         };
         int adjacentMines = {0};
         Type type;

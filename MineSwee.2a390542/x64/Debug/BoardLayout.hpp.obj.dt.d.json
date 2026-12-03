@@ -1,7 +1,7 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\elifr\\onedrive\\desktop\\minesweepereli_heinrichs\\boardlayout.hpp",
+        "Source": "c:\\users\\elifr\\desktop\\minesweepereli_heinrichs\\boardlayout.hpp",
         "ProvidedModule": "",
         "Includes": [
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\optional",
@@ -83,7 +83,7 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\mmintrin.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\zmmintrin.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\ammintrin.h",
-            "c:\\users\\elifr\\onedrive\\desktop\\minesweepereli_heinrichs\\packages\\raylib.6.2.0\\build\\native\\include\\raylib.h",
+            "c:\\users\\elifr\\desktop\\minesweepereli_heinrichs\\packages\\raylib.6.2.0\\build\\native\\include\\raylib.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\stdarg.h"
         ],
         "ImportedModules": [],

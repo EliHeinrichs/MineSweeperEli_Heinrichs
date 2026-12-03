@@ -32,7 +32,7 @@ namespace MineSweeper {
 		void cellClicked(int index);
         Cell cellAt(int index) const;
         bool isIDValid(int index) const;
-        void cascadeZeros(int index);
+        void cascadeReveal(int index);
     };
     int bombIndex[];
 
