@@ -29,7 +29,10 @@ namespace MineSweeper {
 			 model.reset();
 		 }
 		 
-
+		 if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+		 {
+			 BoardLayout::hitFace(GetMousePosition(), model);
+		 }
 
 	
 		 if (model.state() == BoardModel::GameState::Playing)
@@ -54,7 +57,7 @@ namespace MineSweeper {
 				 model.isKeyboardMode = false;
 				 model.cellFlagged(cell);
 
-
+				 BoardLayout::hitFace(GetMousePosition(), model);
 
 			 }
 		
@@ -107,12 +110,6 @@ namespace MineSweeper {
 				 }
 			 }
 
-		 }
-		 else {
-			 if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
-			 {
-				 BoardLayout::hitFace(GetMousePosition(), model);
-			 }
 		 }
 	}
 }

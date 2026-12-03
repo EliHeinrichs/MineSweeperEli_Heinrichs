@@ -16,10 +16,5 @@ namespace MineSweeper {
 		static void hitFace(Vector2 point, BoardModel& model);
     };
 
-    struct Setup
-    {
-        static constexpr float CellSize = 80.0f;
-        static constexpr int BoardX = 8;
-        static constexpr int BoardY = 8;
-    };
+
 }

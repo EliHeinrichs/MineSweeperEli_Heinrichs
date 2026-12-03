@@ -37,6 +37,8 @@ namespace MineSweeper {
     float elapsedTime = 0.0f;
     int counter = 0;
 
+
+
     bool BoardModel::debugLive = false;
 
     int bombIndex[BoardModel::bombCount];

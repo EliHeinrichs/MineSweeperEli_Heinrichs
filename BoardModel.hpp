@@ -6,10 +6,13 @@
 namespace MineSweeper {
     class BoardModel {
     public:
-        static constexpr int BoardX = 9;
-        static constexpr int BoardY = 9;
-        static constexpr int bombCount = 10;
-    
+        static const int BoardX = 9;
+        static const int BoardY = 9;
+        static const int bombCount = 10;
+
+
+        // Initialize with runtime value passed to constructor
+
          enum class GameState {
             Playing,
             Won,
