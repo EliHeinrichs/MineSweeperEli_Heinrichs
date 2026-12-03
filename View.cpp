@@ -64,19 +64,21 @@ namespace MineSweeper {
 		Vector2 origin = { (float)destRec.width / 800, (float)destRec.height / 800 };
 		DrawTexturePro(activeFace, sourceRec, destRec, origin, 0, WHITE);
 
-		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) + cellSize / 1.1, cellSize / 4,
-			cellSize * 2,
+		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) + cellSize / 1.1, 
+			cellSize / 4,
+			cellSize * 2.4,
 			cellSize/1.5}, LIGHTGRAY);
 
 		DrawText(TextFormat("Time: %d", model.CountDown(model.state())), 
 			(left + BoardModel::BoardX * cellSize / 2) + cellSize, cellSize/ 3, 40, DARKGRAY);
 
-		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.1 ,
-			cellSize /3.1 ,
-			cellSize *2.3 , cellSize/1.75 }, 
+		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.3 ,
+			cellSize /4 ,
+			cellSize *2.4 , cellSize/1.5 }, 
 			LIGHTGRAY);
 
-		DrawText(TextFormat("Mines: %d", model.mineCounter), (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3, cellSize / 3, 40, DARKGRAY);
+		DrawText(TextFormat("Mines: %d", model.mineCounter), (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.2, 
+			cellSize / 3, 40, DARKGRAY);
 
 
 
@@ -105,9 +107,20 @@ namespace MineSweeper {
 
 		
 			
-			if (BoardLayout::cellAt(GetMousePosition()) == index)
+			if (!model.isKeyboardMode)
 			{
-				DrawRectangleRec(BoardLayout::cellRect(index), { 0, 200, 0, 128 });
+				if (BoardLayout::cellAt(GetMousePosition()) == index)
+				{
+					DrawRectangleRec(BoardLayout::cellRect(index), { 0, 200, 0, 128 });
+				}
+			}
+			else {
+			
+				if (model.currentSelectedIndex == index)
+				{
+					DrawRectangleRec(BoardLayout::cellRect(model.currentSelectedIndex), { 0, 200, 0, 100 });
+				}
+	
 			}
 
 
@@ -125,6 +138,8 @@ namespace MineSweeper {
 					BLACK);
 
 				model.CellArray[index].SetType(Cell::Type::flagged);
+				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left + BoardModel::BoardX * cellSize / 3, top + BoardModel::BoardY * cellSize + cellSize / 1.8, 30, DARKGRAY);
+				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + BoardModel::BoardX * cellSize / 1.5, top + BoardModel::BoardY * cellSize + cellSize / 1.8, 30, DARKGRAY);
 		
 			}
 			else if (model.state() == BoardModel::GameState::Lost)

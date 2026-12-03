@@ -13,7 +13,9 @@ namespace MineSweeper {
          enum class GameState {
             Playing,
             Won,
-            Lost
+            Lost,
+            Menu,
+            Pause,
         };
 
         static std::array<Cell, BoardX* BoardY> CellArray;
@@ -21,15 +23,15 @@ namespace MineSweeper {
         BoardModel();  // Constructor
         static int leftClicks;
         static int rightClicks;
-        static float timer;
         static int mineCounter;
-   
+        static int currentSelectedIndex;
+        static bool isKeyboardMode;
         void reset();
 
         std::array<int, 8> getAdjacentCells(int index);
         static bool debugLive;
         int countAdjacentMines(int index);
-        void InitBoard();
+        void InitBoard(int firstClick);
         static int CountDown(BoardModel::GameState state);
 		void cellClicked(int index);
         void cellFlagged(int index);

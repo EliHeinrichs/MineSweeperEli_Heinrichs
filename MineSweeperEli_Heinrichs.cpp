@@ -25,7 +25,7 @@ namespace MineSweeper {
             while (!WindowShouldClose()) {
                 controller.handleInput(model);
 
-
+                
 
                 BeginDrawing();
                 view.draw(model);

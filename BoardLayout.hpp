@@ -1,6 +1,7 @@
 #pragma once
 #include <optional> // std::optional &  std::nullopt in cellAt()
 #include "raylib.h"
+#include "BoardModel.hpp"
 
 namespace MineSweeper {
     class BoardLayout {
@@ -12,6 +13,6 @@ namespace MineSweeper {
         static Rectangle board();
         static Rectangle cellRect(int index);
         static int cellAt(Vector2 point);
-		static bool hitFace(Vector2 point);
+		static void hitFace(Vector2 point, BoardModel& model);
     };
 }

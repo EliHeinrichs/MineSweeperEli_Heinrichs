@@ -30,9 +30,12 @@ namespace MineSweeper {
 
     int BoardModel::leftClicks = 0;
     int BoardModel::rightClicks = 0;
-    float BoardModel::timer;
-    int BoardModel::mineCounter = 10;
-
+    float timer = 0;
+    int BoardModel::mineCounter = BoardModel::bombCount;
+    bool BoardModel::isKeyboardMode = false;
+    int BoardModel::currentSelectedIndex = 0;
+    float elapsedTime = 0.0f;
+    int counter = 0;
 
     bool BoardModel::debugLive = false;
 
@@ -43,6 +46,8 @@ namespace MineSweeper {
         reset();
     }
 
+
+
     void BoardModel::reset()
     {
         CellArray = std::array<Cell, BoardModel::BoardX* BoardModel::BoardY>{};
@@ -51,8 +56,9 @@ namespace MineSweeper {
         rightClicks = 0;
         timer = 0;
         mineCounter = bombCount;
-       
-        InitBoard();
+        counter = 0;
+        elapsedTime = 0.0f;
+        InitBoard(0);
     }
 
 
@@ -93,7 +99,7 @@ namespace MineSweeper {
         return GameState::Playing;
     }
 
-    void BoardModel::InitBoard()
+    void BoardModel::InitBoard(int firstClick)
     {
 
         std::array<Cell, BoardModel::BoardX* BoardModel::BoardY> newArray;
@@ -109,7 +115,7 @@ namespace MineSweeper {
         {
             int index = GetRandomValue(0, CellArray.size() -1);
 
-            if (!newArray[index].mine)
+            if (!newArray[index].mine && index != firstClick)
             {
                 newArray[index].MakeMine();
                 placed++;
@@ -166,9 +172,7 @@ namespace MineSweeper {
         return count;
     }
 
-    float elapsedTime = 0.0f;
-    float timer = 0.0f;
-    int counter = 0;
+
 
     int BoardModel::CountDown(BoardModel::GameState state)
     {
@@ -229,12 +233,16 @@ namespace MineSweeper {
 
     void BoardModel::cellClicked(int index)
     {
+        if (leftClicks == 0)
+        {
+             InitBoard(index);
+        }
         leftClicks++;
+        currentSelectedIndex = index;
+
  
         if (CellArray[index].adjacentMines == 0 && isIDValid(index) && !CellArray[index].mine)
         {
-
-
             cascadeReveal(index);
         
         } 
@@ -251,12 +259,12 @@ namespace MineSweeper {
     {
         rightClicks++;
         CellArray[index].SetFlag();
-
+        currentSelectedIndex = index;
    
         mineCounter = bombCount;
         for (Cell updateCell : BoardModel::CellArray)
         {
-            if (updateCell.mine && updateCell.type == Cell::Type::flagged)
+            if (updateCell.type == Cell::Type::flagged)
             {
                 mineCounter--;
 
