@@ -48,6 +48,13 @@ namespace MineSweeper {
 	{
 		UnloadTexture(hiddenTexture);
 		UnloadTexture(revealedTexture);
+		UnloadTexture(bombTexture);
+		UnloadTexture(flagTexture);
+		UnloadTexture(questionTexture);
+		UnloadTexture(shockedFace);
+		UnloadTexture(smileyFace);
+		UnloadTexture(deadFace);
+
 	}
 	
 	void View::draw(const BoardModel& model) {
@@ -64,7 +71,7 @@ namespace MineSweeper {
 		Vector2 origin = { (float)destRec.width / 800, (float)destRec.height / 800 };
 		DrawTexturePro(activeFace, sourceRec, destRec, origin, 0, WHITE);
 
-		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) + cellSize / 1.1, 
+		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) + cellSize / 1.1f, 
 			cellSize / 4,
 			cellSize * 2.4,
 			cellSize/1.5}, LIGHTGRAY);
@@ -72,13 +79,22 @@ namespace MineSweeper {
 		DrawText(TextFormat("Time: %d", model.CountDown(model.state())), 
 			(left + BoardModel::BoardX * cellSize / 2) + cellSize, cellSize/ 3, 40, DARKGRAY);
 
-		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.3 ,
+		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.3f ,
 			cellSize /4 ,
 			cellSize *2.4 , cellSize/1.5 }, 
 			LIGHTGRAY);
 
 		DrawText(TextFormat("Mines: %d", model.mineCounter), (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.2, 
 			cellSize / 3, 40, DARKGRAY);
+
+
+
+
+
+		DrawRectangleRec({ (left * 1.5f + BoardModel::BoardX * BoardLayout::CellSize) ,
+			cellSize ,
+			cellSize * 2.4 , cellSize / 1.5 },
+			GREEN);
 
 
 
@@ -278,6 +294,6 @@ namespace MineSweeper {
 	}
 
 	
-	int View::windowW() { return left * 2 + BoardModel::BoardX *BoardLayout::CellSize; }
+	int View::windowW() { return left * 2 + BoardModel::BoardX *BoardLayout::CellSize + left * 2; }
 	int View::windowH() {return top *2 + BoardModel::BoardY * BoardLayout::CellSize;}
 }

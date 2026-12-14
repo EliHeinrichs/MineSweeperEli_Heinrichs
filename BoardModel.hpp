@@ -6,9 +6,11 @@
 namespace MineSweeper {
     class BoardModel {
     public:
-        static const int BoardX = 9;
-        static const int BoardY = 9;
-        static const int bombCount = 10;
+        static int BoardX;
+        static int BoardY;
+        static int bombCount;
+
+        static std::vector<Cell> CellArray;
 
 
         // Initialize with runtime value passed to constructor
@@ -21,7 +23,6 @@ namespace MineSweeper {
             Pause,
         };
 
-        static std::array<Cell, BoardX* BoardY> CellArray;
         GameState state() const;
         BoardModel();  // Constructor
         static int leftClicks;
@@ -31,7 +32,8 @@ namespace MineSweeper {
         static bool isKeyboardMode;
         void reset();
 
-        std::array<int, 8> getAdjacentCells(int index);
+        void revealAllMines();
+        std::vector<int> getAdjacentCells(int index);
         static bool debugLive;
         int countAdjacentMines(int index);
         void InitBoard(int firstClick);

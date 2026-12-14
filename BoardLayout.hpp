@@ -14,6 +14,7 @@ namespace MineSweeper {
         static Rectangle cellRect(int index);
         static int cellAt(Vector2 point);
 		static void hitFace(Vector2 point, BoardModel& model);
+        static void hitDifficulty(Vector2 point, BoardModel& model);
     };
 
 

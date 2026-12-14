@@ -20,8 +20,7 @@ namespace MineSweeper {
 
         return {
             Left + column * CellSize,
-            Top + row * CellSize,
-            CellSize,
+            Top + row * CellSize, 
             CellSize
         };
     }
@@ -47,4 +46,15 @@ namespace MineSweeper {
             model.reset();
         }
 	}
+
+    void BoardLayout::hitDifficulty(Vector2 point, BoardModel& model)
+    {
+
+        Rectangle faceRect = { (Left * 1.5f + BoardModel::BoardX * BoardLayout::CellSize) ,
+            CellSize , CellSize * 2.4 , CellSize / 1.5 };
+        if (CheckCollisionPointRec(point, faceRect))
+        {
+            model.reset();
+        }
+    }
 }

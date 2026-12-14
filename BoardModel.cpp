@@ -8,9 +8,11 @@
 
 namespace MineSweeper {
 
+    int BoardModel::BoardX = 9;
+    int BoardModel::BoardY = 9;
+    int BoardModel::bombCount = 8;
 
-    std::array<Cell, BoardModel::BoardX* BoardModel::BoardY>
-        BoardModel::CellArray{};
+    std::vector<Cell> BoardModel::CellArray{};
 
     bool isSolved()
     {
@@ -41,7 +43,7 @@ namespace MineSweeper {
 
     bool BoardModel::debugLive = false;
 
-    int bombIndex[BoardModel::bombCount];
+    int bombIndex[];
       
     BoardModel::BoardModel()
     {
@@ -52,62 +54,60 @@ namespace MineSweeper {
 
     void BoardModel::reset()
     {
-        CellArray = std::array<Cell, BoardModel::BoardX* BoardModel::BoardY>{};
-       
+        CellArray.clear();
+
         leftClicks = 0;
         rightClicks = 0;
         timer = 0;
         mineCounter = bombCount;
         counter = 0;
         elapsedTime = 0.0f;
-        InitBoard(0);
+
+        InitBoard(-1);
     }
 
 
 
-    BoardModel::GameState BoardModel::state() const {
+    BoardModel::GameState BoardModel::state() const
+    {
         if (isSolved())
         {
             return GameState::Won;
         }
-        // TODO (student): Use canMove() to detect when no legal moves remain.
-        // Check for a solution first: the solved board also has no legal moves.
 
-
-        //check to see if any viable moves are available
-
-      
-        for (Cell cell : CellArray)
+        for (const Cell& cell : CellArray)
         {
             if (cell.mine && cell.type == Cell::Type::revealed)
             {
-
-                // mark this cell for add on kill
-                for (Cell updateCell : CellArray)
-                {
-                    if (updateCell.mine && updateCell.type != Cell::Type::flagged)
-                    {
-                        updateCell.SetType(Cell::Type::revealed);
-                
-                    }
-                }
-           
                 return GameState::Lost;
             }
         }
 
-        // there are no viable moves and you have lost
-
         return GameState::Playing;
+    }
+
+    void BoardModel::revealAllMines()
+    {
+        for (Cell& cell : CellArray)
+        {
+            if (cell.mine && cell.type != Cell::Type::flagged)
+            {
+                cell.SetType(Cell::Type::revealed);
+            }
+        }
     }
 
     void BoardModel::InitBoard(int firstClick)
     {
+        CellArray.clear();
+        CellArray.resize(BoardX * BoardY);
 
-        std::array<Cell, BoardModel::BoardX* BoardModel::BoardY> newArray;
-        for (int i = 0; i < BoardModel::BoardX * BoardModel::BoardY; i++)
+        // Initialize cells
+        for (int i = 0; i < CellArray.size(); i++)
         {
-            newArray[i].type = Cell::Type::hidden;
+            CellArray[i].type = Cell::Type::hidden;
+            CellArray[i].mine = false;
+            CellArray[i].adjacentMines = 0;
         }
 
         // Place mines
@@ -115,20 +115,17 @@ namespace MineSweeper {
 
         while (placed < bombCount)
         {
-            int index = GetRandomValue(0, CellArray.size() -1);
+            int index = GetRandomValue(0, CellArray.size() - 1);
 
-            if (!newArray[index].mine && index != firstClick)
+            if (!CellArray[index].mine && index != firstClick)
             {
-                newArray[index].MakeMine();
+                CellArray[index].MakeMine();
                 placed++;
             }
         }
 
         // Count adjacent mines
-
-
-        CellArray = newArray;
-        for (int i = 0; i < CellArray.size() - 1; i++)
+        for (int i = 0; i < CellArray.size(); i++)
         {
             if (!CellArray[i].mine)
             {
@@ -147,6 +144,7 @@ namespace MineSweeper {
         return Cell(Cell::Type::hidden);
     }
 
+
     bool BoardModel::isIDValid(int index) const
     {
         return index >= 0 && index < (BoardX * BoardY);
@@ -155,18 +153,14 @@ namespace MineSweeper {
 
 
 
-    int BoardModel::countAdjacentMines(int index) 
+    int BoardModel::countAdjacentMines(int index)
     {
         int count = 0;
 
         for (int adjacent : getAdjacentCells(index))
         {
-            if (adjacent == -1)
-            {
-                continue;
-            }
             if (CellArray[adjacent].mine)
-            { 
+            {
                 count++;
             }
         }
@@ -198,21 +192,17 @@ namespace MineSweeper {
 
     void BoardModel::cascadeReveal(int index)
     {
-
         if (!isIDValid(index))
         {
             return;
         }
-
 
         if (CellArray[index].type != Cell::Type::hidden)
         {
             return;
         }
 
-
         CellArray[index].SetType(Cell::Type::revealed);
-
 
         if (CellArray[index].adjacentMines > 0)
         {
@@ -221,11 +211,6 @@ namespace MineSweeper {
 
         for (int adjacent : getAdjacentCells(index))
         {
-            if (adjacent == -1)
-            {
-                continue;
-            }
-
             if (CellArray[adjacent].type == Cell::Type::hidden)
             {
                 cascadeReveal(adjacent);
@@ -235,53 +220,61 @@ namespace MineSweeper {
 
     void BoardModel::cellClicked(int index)
     {
+        if (!isIDValid(index))
+        {
+            return;
+        }
+
+        if (CellArray[index].type != Cell::Type::hidden)
+        {
+            return;
+        }
+
         if (leftClicks == 0)
         {
-             InitBoard(index);
+            InitBoard(index);
         }
+
         leftClicks++;
         currentSelectedIndex = index;
 
- 
-        if (CellArray[index].adjacentMines == 0 && isIDValid(index) && !CellArray[index].mine)
-        {
-            cascadeReveal(index);
-        
-        } 
         if (CellArray[index].mine)
         {
             CellArray[index].BlewUp();
+            CellArray[index].SetType(Cell::Type::revealed);
+            return;
         }
 
-        CellArray[index].type = Cell::Type::revealed;
-
+        cascadeReveal(index);
     }
 
     void BoardModel::cellFlagged(int index)
     {
+        if (!isIDValid(index))
+        {
+            return;
+        }
+
         rightClicks++;
+
         CellArray[index].SetFlag();
         currentSelectedIndex = index;
-   
+
         mineCounter = bombCount;
-        for (Cell updateCell : BoardModel::CellArray)
+
+        for (Cell& updateCell : CellArray)
         {
             if (updateCell.type == Cell::Type::flagged)
             {
                 mineCounter--;
-
             }
-
         }
     }
 
     
-
-    std::array<int, 8> BoardModel::getAdjacentCells(int index)
+    std::vector<int> BoardModel::getAdjacentCells(int index)
     {
-        std::array<int, 8> adjacent;
-        adjacent.fill(index);
-        
+        std::vector<int> adjacent;
 
         if (!isIDValid(index))
         {
@@ -291,8 +284,6 @@ namespace MineSweeper {
         int row = index / BoardX;
         int col = index % BoardX;
 
-        int count = 0;
-
         for (int y = -1; y <= 1; y++)
         {
             for (int x = -1; x <= 1; x++)
@@ -301,13 +292,14 @@ namespace MineSweeper {
                 {
                     continue;
                 }
+
                 int newRow = row + y;
                 int newCol = col + x;
 
                 if (newRow >= 0 && newRow < BoardY &&
                     newCol >= 0 && newCol < BoardX)
                 {
-                    adjacent[count++] = newRow * BoardX + newCol;
+                    adjacent.push_back(newRow * BoardX + newCol);
                 }
             }
         }
