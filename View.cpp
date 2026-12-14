@@ -70,42 +70,55 @@ namespace MineSweeper {
 		Rectangle destRec = { (left + BoardModel::BoardX * cellSize / 2) - cellSize / 2, 0 ,cellSize,cellSize };
 
 		Vector2 origin = { (float)destRec.width / 800, (float)destRec.height / 800 };
-		DrawTexturePro(activeFace, sourceRec, destRec, origin, 0, WHITE);
+		DrawTexturePro(activeFace, sourceRec, { (left + 8 * cellSize / 2) - cellSize / 2, 0 ,cellSize,cellSize }, { 8/ 800, 8 / 800 }, 0, WHITE);
 
-		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) + cellSize / 1.1f, 
-			cellSize / 4,
-			cellSize * 2.4f,
-			cellSize/1.5f}, LIGHTGRAY);
+		// timer background
+		DrawRectangleRec({ (left + 640 / 2) + 80 / 1.1f,
+			80 / 4,
+			80 * 2.4f,
+			80 /1.5f}, LIGHTGRAY);
 
+		// timer
 		DrawText(TextFormat("Time: %d", model.CountDown(model.state())), 
-			(left + BoardModel::BoardX * cellSize / 2) + cellSize, cellSize/ 3, 40, DARKGRAY);
+			(left + 640 / 2) + 80, 80/ 3, 40, DARKGRAY);
 
-		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.3f ,
-			cellSize /4 ,
-			cellSize * 2.4f , cellSize/1.5f }, 
+		// count background
+		DrawRectangleRec({ (left + 640 / 2) - 80 * 3.3f ,
+			80 /4 ,
+			80 * 2.4f , 80 /1.5f }, 
 			LIGHTGRAY);
 
-		DrawText(TextFormat("Mines: %d", model.mineCounter), (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.2, 
-			cellSize / 3, 40, DARKGRAY);
+		// counter
+		DrawText(TextFormat("Mines: %d", model.mineCounter), (left + 640 / 2) - 80 * 3.2, 
+			80 / 3, 40, DARKGRAY);
 
 
 
 
-
-		DrawRectangleRec({ (left * 1.5f + BoardModel::BoardX * BoardLayout::CellSize) ,
-			cellSize ,
-			cellSize * 2.4f , cellSize / 1.5f },
+		// easy difficulty popup
+		DrawRectangleRec({ (left * 1.5f + 700) ,
+			630 ,
+			80 * 2.4f , 80 / 1.5f },
 			GREEN);
+		DrawText("Easy", (left * 1.5f + 750),
+			630, 40, DARKGRAY);
 
-		DrawRectangleRec({ (left * 1.5f + BoardModel::BoardX * BoardLayout::CellSize) ,
-	cellSize * 2 ,
-	cellSize * 2.4f , cellSize / 1.5f },
+
+		// medium difficulty popup
+		DrawRectangleRec({ (left * 1.5f + 700) ,
+			690 ,
+			80 * 2.4f , 80 / 1.5f },
 			ORANGE);
+		DrawText("Medium", (left * 1.5f + 750),
+			690, 40, DARKGRAY);
 
-				DrawRectangleRec({ (left * 1.5f + BoardModel::BoardX * BoardLayout::CellSize) ,
-	cellSize * 3 ,
-	cellSize * 2.4f , cellSize / 1.5f },
+		// hard difficulty popup
+				DrawRectangleRec({ (left * 1.5f + 700) ,
+			750,
+			80 * 2.4f , 80 / 1.5f },
 			RED);
+						DrawText("Hard", (left * 1.5f + 750),
+			750, 40, DARKGRAY);
 
 
 
@@ -126,7 +139,7 @@ namespace MineSweeper {
 					TextFormat("%d", model.cellAt(index).adjacentMines),
 					BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.6,
 					BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-					cellSize /2,
+					BoardLayout::CellSize /2,
 					GetColor(model.cellAt(index).adjacentMines));
 
 			}
@@ -158,14 +171,14 @@ namespace MineSweeper {
 				activeFace = View::smileyFace;
 				DrawText(  
 					"You Won",
-					left - BoardModel::BoardX / 2,
-					top + BoardModel::BoardY * cellSize + cellSize / 2,
+					left - 9 / 2,
+					top + 9 * cellSize + cellSize / 2,
 					40,
 					BLACK);
 
 				model.CellArray[index].SetType(Cell::Type::flagged);
-				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left + BoardModel::BoardX * cellSize / 3, top + BoardModel::BoardY * cellSize + cellSize / 1.8, cellSize / 2.3f, DARKGRAY);
-				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + BoardModel::BoardX * cellSize / 1.5, top + BoardModel::BoardY * cellSize + cellSize / 1.8, cellSize / 2.3f, DARKGRAY);
+				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left + 9 * cellSize / 3, top + 9 * cellSize + cellSize / 1.8, cellSize / 2.3f, DARKGRAY);
+				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + 9 * cellSize / 1.2, top + 9 * cellSize + cellSize / 1.8, cellSize / 2.3f, DARKGRAY);
 		
 			}
 			else if (model.state() == BoardModel::GameState::Lost)
@@ -192,17 +205,17 @@ namespace MineSweeper {
 					cellSize / 2,
 					BLACK);
 				
-				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left + BoardModel::BoardX  * cellSize /3, top + BoardModel::BoardY * cellSize + cellSize / 1.8, cellSize / 2.3f, DARKGRAY);
-				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + BoardModel::BoardX * cellSize/ 1.5, top + BoardModel::BoardY * cellSize + cellSize / 1.8, cellSize / 2, DARKGRAY);
+				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left +9  * cellSize /3, top + 9 * cellSize + cellSize / 1.8, cellSize / 2.3f, DARKGRAY);
+				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + 9* cellSize/ 1.5, top + 9 * cellSize + cellSize / 1.8, cellSize / 2, DARKGRAY);
 			}
-			else if (model.state() == BoardModel::GameState::Playing) {
+			else if (model.state() == BoardModel::GameState::Playing) { 
 
 				activeFace = View::shockedFace;
 				DrawText(
 					"Avoid The Mines!",
-					left - BoardModel::BoardX / 2,
-					top + BoardModel::BoardY * cellSize + cellSize / 2,
-					40,
+					left - 9 / 2,
+					top + 9 * cellSize + cellSize / 2,
+					cellSize /2,
 					BLACK);
 			}
 
@@ -224,7 +237,7 @@ namespace MineSweeper {
 							TextFormat("%d", model.cellAt(index).adjacentMines),
 							BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.6,
 							BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-							40,
+							BoardLayout::CellSize / 2,
 							GetColor(model.cellAt(index).adjacentMines));
 
 					}
@@ -236,8 +249,6 @@ namespace MineSweeper {
 				DrawRectangleRec(BoardLayout::cellRect(index), { 255, 128, 0, 128 });
 			}
 		}
-
-	
 
 
 	} 

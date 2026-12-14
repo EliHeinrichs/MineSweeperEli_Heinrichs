@@ -10,7 +10,7 @@ namespace MineSweeper {
 
     int BoardModel::BoardX = 9;
     int BoardModel::BoardY = 9;
-    int BoardModel::bombCount = 8;
+    int BoardModel::bombCount = 10;
 
     std::vector<Cell> BoardModel::CellArray{};
     Sound BoardModel::revealed;

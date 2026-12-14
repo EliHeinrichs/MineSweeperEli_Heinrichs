@@ -6,9 +6,11 @@
 namespace MineSweeper {
     class BoardLayout {
     public:
-        static constexpr float CellSize = 80.0f;
+        static float CellSize;
         static constexpr float Left = 100.0f;
         static constexpr float Top = 100.0f;
+        static float CellSizeModifier;
+
 
         static Rectangle board();
         static Rectangle cellRect(int index);
