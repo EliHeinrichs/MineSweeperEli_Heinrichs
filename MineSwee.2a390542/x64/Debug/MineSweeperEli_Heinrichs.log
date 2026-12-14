@@ -1,29 +1,35 @@
-﻿  View.cpp
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(77,12): warning C4305: 'initializing': truncation from 'double' to 'float'
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(80,67): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(80,47): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(84,28): warning C4305: 'initializing': truncation from 'double' to 'float'
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(88,13): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(87,99): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(96,30): warning C4305: 'initializing': truncation from 'double' to 'float'
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(116,37): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(115,37): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(150,42): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(149,11): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(155,147): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(155,74): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(156,151): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(156,76): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(179,42): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(178,11): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(183,147): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(183,74): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(184,150): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(184,76): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(192,42): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(191,11): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(214,39): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(213,39): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(295,84): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
-C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(296,37): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
+﻿  BoardModel.cpp
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(139,60): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  View.cpp
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(81,67): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(81,47): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(89,13): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(88,99): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(129,15): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(128,37): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(127,37): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(162,42): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(161,11): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(167,174): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(167,147): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(167,74): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(168,178): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(168,151): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(168,76): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(192,15): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(191,42): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(190,11): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(195,174): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(195,147): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(195,74): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(196,177): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(196,150): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(196,76): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(204,42): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(203,11): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(226,39): warning C4244: 'argument': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(225,39): warning C4244: 'argument': conversion from 'double' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(309,84): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
+C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\View.cpp(310,37): warning C4244: 'return': conversion from 'float' to 'int', possible loss of data
+  Generating Code...
   MineSweeperEli_Heinrichs.vcxproj -> C:\Users\elifr\Desktop\MineSweeperEli_Heinrichs\x64\Debug\MineSweeperEli_Heinrichs.exe

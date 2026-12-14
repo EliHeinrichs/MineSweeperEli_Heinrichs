@@ -32,6 +32,9 @@ namespace MineSweeper {
 		 if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
 		 {
 			 BoardLayout::hitFace(GetMousePosition(), model);
+			 BoardLayout::hitDifficultyEasy(GetMousePosition(), model);
+			 BoardLayout::hitDifficultyMiddle(GetMousePosition(), model);
+			 BoardLayout::hitDifficultyHard(GetMousePosition(), model);
 		 }
 
 	

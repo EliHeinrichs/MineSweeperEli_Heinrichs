@@ -167,6 +167,13 @@
     <Image Include="resources\tile_Question.png" />
     <Image Include="resources\tile_Revealed.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Media Include="resources\bomb.mp3" />
+    <Media Include="resources\flag.mp3" />
+    <Media Include="resources\music.mp3" />
+    <Media Include="resources\reveal.mp3" />
+    <Media Include="resources\win.mp3" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
     <Import Project="packages\raylib.6.2.0\build\native\raylib.targets" Condition="Exists('packages\raylib.6.2.0\build\native\raylib.targets')" />

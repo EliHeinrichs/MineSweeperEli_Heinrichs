@@ -16,7 +16,7 @@ namespace MineSweeper {
 
 	// gets the layouts rect params and sets them for display
 	static constexpr float top{ BoardLayout::Top };
-	static constexpr float cellSize{ BoardLayout::CellSize };
+	static float cellSize{ BoardLayout::CellSize };
 	static constexpr  float left{ BoardLayout::Left };
 	
 	Texture2D View::hiddenTexture{};
@@ -27,6 +27,7 @@ namespace MineSweeper {
 	Texture2D View::smileyFace{};
 	Texture2D View::shockedFace{};
 	Texture2D View::deadFace{};
+
 
 	Texture2D activeFace = View::smileyFace;
 
@@ -73,15 +74,15 @@ namespace MineSweeper {
 
 		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) + cellSize / 1.1f, 
 			cellSize / 4,
-			cellSize * 2.4,
-			cellSize/1.5}, LIGHTGRAY);
+			cellSize * 2.4f,
+			cellSize/1.5f}, LIGHTGRAY);
 
 		DrawText(TextFormat("Time: %d", model.CountDown(model.state())), 
 			(left + BoardModel::BoardX * cellSize / 2) + cellSize, cellSize/ 3, 40, DARKGRAY);
 
 		DrawRectangleRec({ (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.3f ,
 			cellSize /4 ,
-			cellSize *2.4 , cellSize/1.5 }, 
+			cellSize * 2.4f , cellSize/1.5f }, 
 			LIGHTGRAY);
 
 		DrawText(TextFormat("Mines: %d", model.mineCounter), (left + BoardModel::BoardX * cellSize / 2) - cellSize * 3.2, 
@@ -93,9 +94,18 @@ namespace MineSweeper {
 
 		DrawRectangleRec({ (left * 1.5f + BoardModel::BoardX * BoardLayout::CellSize) ,
 			cellSize ,
-			cellSize * 2.4 , cellSize / 1.5 },
+			cellSize * 2.4f , cellSize / 1.5f },
 			GREEN);
 
+		DrawRectangleRec({ (left * 1.5f + BoardModel::BoardX * BoardLayout::CellSize) ,
+	cellSize * 2 ,
+	cellSize * 2.4f , cellSize / 1.5f },
+			ORANGE);
+
+				DrawRectangleRec({ (left * 1.5f + BoardModel::BoardX * BoardLayout::CellSize) ,
+	cellSize * 3 ,
+	cellSize * 2.4f , cellSize / 1.5f },
+			RED);
 
 
 
@@ -116,7 +126,7 @@ namespace MineSweeper {
 					TextFormat("%d", model.cellAt(index).adjacentMines),
 					BoardLayout::cellRect(index).x + BoardLayout::CellSize / 2.6,
 					BoardLayout::cellRect(index).y + BoardLayout::CellSize / 4,
-					40,
+					cellSize /2,
 					GetColor(model.cellAt(index).adjacentMines));
 
 			}
@@ -154,8 +164,8 @@ namespace MineSweeper {
 					BLACK);
 
 				model.CellArray[index].SetType(Cell::Type::flagged);
-				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left + BoardModel::BoardX * cellSize / 3, top + BoardModel::BoardY * cellSize + cellSize / 1.8, 30, DARKGRAY);
-				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + BoardModel::BoardX * cellSize / 1.5, top + BoardModel::BoardY * cellSize + cellSize / 1.8, 30, DARKGRAY);
+				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left + BoardModel::BoardX * cellSize / 3, top + BoardModel::BoardY * cellSize + cellSize / 1.8, cellSize / 2.3f, DARKGRAY);
+				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + BoardModel::BoardX * cellSize / 1.5, top + BoardModel::BoardY * cellSize + cellSize / 1.8, cellSize / 2.3f, DARKGRAY);
 		
 			}
 			else if (model.state() == BoardModel::GameState::Lost)
@@ -179,11 +189,11 @@ namespace MineSweeper {
 					"You Lose",
 					left - BoardModel::BoardX / 2,
 					top + BoardModel::BoardY * cellSize + cellSize / 2,
-					40,
+					cellSize / 2,
 					BLACK);
 				
-				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left + BoardModel::BoardX  * cellSize /3, top + BoardModel::BoardY * cellSize + cellSize / 1.8, 30, DARKGRAY);
-				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + BoardModel::BoardX * cellSize/ 1.5, top + BoardModel::BoardY * cellSize + cellSize / 1.8, 30, DARKGRAY);
+				DrawText(TextFormat("Left Clicks: %d", BoardModel::leftClicks), left + BoardModel::BoardX  * cellSize /3, top + BoardModel::BoardY * cellSize + cellSize / 1.8, cellSize / 2.3f, DARKGRAY);
+				DrawText(TextFormat("Right Clicks: %d", BoardModel::rightClicks), left + BoardModel::BoardX * cellSize/ 1.5, top + BoardModel::BoardY * cellSize + cellSize / 1.8, cellSize / 2, DARKGRAY);
 			}
 			else if (model.state() == BoardModel::GameState::Playing) {
 
@@ -226,6 +236,8 @@ namespace MineSweeper {
 				DrawRectangleRec(BoardLayout::cellRect(index), { 255, 128, 0, 128 });
 			}
 		}
+
+	
 
 
 	} 

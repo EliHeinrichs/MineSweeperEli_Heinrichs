@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "MineSwee.2a390542\\x64\\Debug\\MineSweeperEli_Heinrichs.obj",
+            "primary-output": "MineSwee.2a390542\\x64\\Debug\\MineSweeperEli_Heinrichs.cpp.obj.dt.obj",
             "outputs": [
                 "MineSwee.2a390542\\x64\\Debug\\MineSweeperEli_Heinrichs.cpp.obj.dt.module.json",
                 "MineSwee.2a390542\\x64\\Debug\\MineSweeperEli_Heinrichs.cpp.obj.dt.d.json"

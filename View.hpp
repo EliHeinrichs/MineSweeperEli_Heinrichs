@@ -19,7 +19,6 @@ namespace MineSweeper {
 
 
 
-
         /** @brief Render the current model using already loaded resources. */
         void draw(const BoardModel& model) override;
         static Color GetColor(int dispNumber);

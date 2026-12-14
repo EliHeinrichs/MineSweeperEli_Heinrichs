@@ -2,6 +2,7 @@
 #include <array>
 #include "Cell.hpp"
 #include <vector>
+#include "raylib.h"
 
 namespace MineSweeper {
     class BoardModel {
@@ -11,6 +12,10 @@ namespace MineSweeper {
         static int bombCount;
 
         static std::vector<Cell> CellArray;
+        static Sound revealed;
+        static Sound flagged;
+        static Sound bomb;
+       static Sound win;
 
 
         // Initialize with runtime value passed to constructor
@@ -32,6 +37,8 @@ namespace MineSweeper {
         static bool isKeyboardMode;
         void reset();
 
+        void InitSounds();
+        void UnloadSounds();
         void revealAllMines();
         std::vector<int> getAdjacentCells(int index);
         static bool debugLive;

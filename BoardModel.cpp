@@ -13,6 +13,10 @@ namespace MineSweeper {
     int BoardModel::bombCount = 8;
 
     std::vector<Cell> BoardModel::CellArray{};
+    Sound BoardModel::revealed;
+    Sound BoardModel::flagged;
+    Sound BoardModel::bomb;
+    Sound BoardModel::win;
 
     bool isSolved()
     {
@@ -24,6 +28,7 @@ namespace MineSweeper {
                 return false;
            }
         } 
+
         return true;
     }
 
@@ -40,6 +45,22 @@ namespace MineSweeper {
     int counter = 0;
 
 
+    void BoardModel::InitSounds()
+    {
+        BoardModel::revealed = LoadSound("resources/reveal.mp3");
+        BoardModel::flagged = LoadSound("resources/flag.mp3");
+        BoardModel::bomb = LoadSound("resources/bomb.mp3");
+        BoardModel::win = LoadSound("resources/win.mp3");
+
+
+    }
+    void BoardModel::UnloadSounds()
+    {
+        UnloadSound(BoardModel::revealed);
+        UnloadSound(BoardModel::flagged);
+        UnloadSound(BoardModel::bomb);
+        UnloadSound(BoardModel::win);
+    }
 
     bool BoardModel::debugLive = false;
 
@@ -235,17 +256,26 @@ namespace MineSweeper {
             InitBoard(index);
         }
 
+        PlaySound(revealed);
+ 
         leftClicks++;
         currentSelectedIndex = index;
 
         if (CellArray[index].mine)
         {
+            PlaySound(bomb);
             CellArray[index].BlewUp();
             CellArray[index].SetType(Cell::Type::revealed);
             return;
         }
 
         cascadeReveal(index);
+
+
+        if (isSolved())
+        {
+            PlaySound(BoardModel::win);
+        }
     }
 
     void BoardModel::cellFlagged(int index)
@@ -266,9 +296,11 @@ namespace MineSweeper {
         {
             if (updateCell.type == Cell::Type::flagged)
             {
+                PlaySound(flagged);
                 mineCounter--;
             }
         }
+
     }
 
     

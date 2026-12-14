@@ -83,4 +83,21 @@
       <Filter>resources</Filter>
     </Image>
   </ItemGroup>
+  <ItemGroup>
+    <Media Include="resources\bomb.mp3">
+      <Filter>resources</Filter>
+    </Media>
+    <Media Include="resources\flag.mp3">
+      <Filter>resources</Filter>
+    </Media>
+    <Media Include="resources\music.mp3">
+      <Filter>resources</Filter>
+    </Media>
+    <Media Include="resources\reveal.mp3">
+      <Filter>resources</Filter>
+    </Media>
+    <Media Include="resources\win.mp3">
+      <Filter>resources</Filter>
+    </Media>
+  </ItemGroup>
 </Project>
