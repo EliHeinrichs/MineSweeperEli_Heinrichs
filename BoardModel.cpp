@@ -14,10 +14,14 @@ namespace MineSweeper {
 
     bool  BoardModel::paused = false;
     std::vector<Cell> BoardModel::CellArray{};
+    std::vector<Cell> BoardModel::UndoArray{};
+
     Sound BoardModel::revealed;
     Sound BoardModel::flagged;
     Sound BoardModel::bomb;
     Sound BoardModel::win;
+
+    bool chording = false;
 
     bool isSolved()
     {
@@ -167,6 +171,8 @@ namespace MineSweeper {
                 CellArray[i].adjacentMines = countAdjacentMines(i);
             }
         }
+
+        UndoArray = CellArray;
     }
 
     Cell BoardModel::cellAt(int index) const
@@ -259,6 +265,10 @@ namespace MineSweeper {
 
     void BoardModel::cellClicked(int index)
     {
+        if (!chording)
+        {
+            UndoArray = CellArray;
+        }
         if (!isIDValid(index))
         {
             return;
@@ -298,6 +308,10 @@ namespace MineSweeper {
 
     void BoardModel::chordCell(int index)
     {
+        chording = true;
+        UndoArray = CellArray;
+
+
         if (CellArray[index].type == Cell::Type::revealed && CellArray[index].adjacentMines > 0)
         {
 
@@ -323,10 +337,16 @@ namespace MineSweeper {
                 }
             }
         }
+
+        chording = false;
     }
 
     void BoardModel::cellFlagged(int index)
     {
+        if (!chording)
+        {
+            UndoArray = CellArray;
+        }
         if (!isIDValid(index))
         {
             return;

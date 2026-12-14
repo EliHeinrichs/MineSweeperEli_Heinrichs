@@ -93,7 +93,12 @@ namespace MineSweeper {
 			80 / 3, 40, DARKGRAY);
 
 
-
+		DrawRectangleRec({ (left * 1.5f + 700) ,
+					200 ,
+				80 * 2.4f , 80 / 1.5f },
+			LIGHTGRAY);
+		DrawText("Undo", (left * 1.5f + 750),
+		 210, 40, DARKGRAY);
 
 		// easy difficulty popup
 		DrawRectangleRec({ (left * 1.5f + 700) ,

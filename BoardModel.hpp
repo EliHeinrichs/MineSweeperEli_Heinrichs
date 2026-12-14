@@ -12,6 +12,7 @@ namespace MineSweeper {
         static int bombCount;
 
         static std::vector<Cell> CellArray;
+        static std::vector<Cell> UndoArray;
  
         static Sound revealed;
         static Sound flagged;

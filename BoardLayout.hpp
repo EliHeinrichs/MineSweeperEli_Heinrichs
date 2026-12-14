@@ -20,6 +20,8 @@ namespace MineSweeper {
         static void hitDifficultyMiddle(Vector2 point, BoardModel& model);
         static void hitDifficultyHard(Vector2 point, BoardModel& model);
         static void hitPause(Vector2 point, BoardModel& model);
+        static void hitUndo(Vector2 point, BoardModel& model);
+
     };
 
 
