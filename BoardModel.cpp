@@ -13,7 +13,6 @@ namespace MineSweeper {
     int BoardModel::bombCount = 10;
 
     bool  BoardModel::paused = false;
-
     std::vector<Cell> BoardModel::CellArray{};
     Sound BoardModel::revealed;
     Sound BoardModel::flagged;
@@ -294,6 +293,35 @@ namespace MineSweeper {
         if (isSolved())
         {
             PlaySound(BoardModel::win);
+        }
+    }
+
+    void BoardModel::chordCell(int index)
+    {
+        if (CellArray[index].type == Cell::Type::revealed && CellArray[index].adjacentMines > 0)
+        {
+
+            int flaggedCells = 0;
+            for (int cell : getAdjacentCells(index))
+            {
+                if (CellArray[cell].type == Cell::Type::flagged)
+                {
+                    flaggedCells++;
+                }
+            }
+
+            if (flaggedCells == countAdjacentMines(index))
+            {
+                std::cout << "chords";
+                for (int cell : getAdjacentCells(index))
+                {
+                    if (CellArray[cell].type != Cell::Type::flagged)
+                    {
+                        cellClicked(cell);
+
+                    }
+                }
+            }
         }
     }
 

@@ -11,23 +11,26 @@ namespace MineSweeper {
 
 
 
-	 
-
-		 if (IsKeyDown('q') || IsKeyDown('Q'))
-		 {
-			 model.debugLive = true;
-		 }
-		 else {
-			 model.debugLive = false;
-		 }
 
 
+		if (IsKeyDown('q') || IsKeyDown('Q'))
+		{
+			model.debugLive = true;
+		}
+		else {
+			model.debugLive = false;
+		}
 
 
-		 if (IsKeyPressed('r') || IsKeyPressed('R'))
-		 {
-			 model.reset();
-		 }
+
+
+		if (IsKeyPressed('r') || IsKeyPressed('R'))
+		{
+			model.reset();
+		}
+
+
+
 		 
 		 if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
 		 {
@@ -42,26 +45,42 @@ namespace MineSweeper {
 		 if (model.state() == BoardModel::GameState::Playing)
 		 {
 
-			 if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && model.isIDValid(BoardLayout::cellAt(GetMousePosition())))
+
+			 if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && !IsMouseButtonPressed(MOUSE_RIGHT_BUTTON))
 			 {
-				 int cell = BoardLayout::cellAt(GetMousePosition());
-				 model.isKeyboardMode = false;
+				 if (model.isIDValid(BoardLayout::cellAt(GetMousePosition())))
+				 {
+					 int cell = BoardLayout::cellAt(GetMousePosition());
+					 model.isKeyboardMode = false;
 
-				 model.cellClicked(cell);
+					 model.cellClicked(cell);
 
 
+					 std::cout << cell;
+				 }
+			 }
+			 else if(IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && IsMouseButtonPressed(MOUSE_RIGHT_BUTTON) || IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE))
+			 {
+				 if (model.isIDValid(BoardLayout::cellAt(GetMousePosition())))
+				 {
+					 int cell = BoardLayout::cellAt(GetMousePosition());
+					 model.isKeyboardMode = false;
+					 model.chordCell(cell);
 
-				 std::cout << cell;
-
+		
+				 }
 			 }
 
-			 if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON) && model.isIDValid(BoardLayout::cellAt(GetMousePosition())))
+			 if (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON) && !IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
 			 {
-				 int cell = BoardLayout::cellAt(GetMousePosition());
-				 model.isKeyboardMode = false;
-				 model.cellFlagged(cell);
+				 if (model.isIDValid(BoardLayout::cellAt(GetMousePosition())))
+				 {
+					 int cell = BoardLayout::cellAt(GetMousePosition());
+					 model.isKeyboardMode = false;
+					 model.cellFlagged(cell);
 
-				 BoardLayout::hitFace(GetMousePosition(), model);
+					 BoardLayout::hitFace(GetMousePosition(), model);
+				 }
 
 			 }
 		
@@ -111,6 +130,14 @@ namespace MineSweeper {
 				 if (model.isIDValid(model.currentSelectedIndex))
 				 {
 					 model.cellFlagged(model.currentSelectedIndex);
+				 }
+			 }
+			 else if (IsKeyPressed(KEY_ENTER))
+			 {
+				 model.isKeyboardMode = true;
+				 if (model.isIDValid(model.currentSelectedIndex))
+				 {
+					 model.chordCell(model.currentSelectedIndex);
 				 }
 			 }
 

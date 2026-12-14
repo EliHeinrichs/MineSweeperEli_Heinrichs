@@ -12,12 +12,14 @@ namespace MineSweeper {
         static int bombCount;
 
         static std::vector<Cell> CellArray;
+ 
         static Sound revealed;
         static Sound flagged;
         static Sound bomb;
        static Sound win;
        static bool paused;
-
+       static bool contrastMode;
+       static int adjustableSize;
 
         // Initialize with runtime value passed to constructor
 
@@ -37,6 +39,7 @@ namespace MineSweeper {
         static bool isKeyboardMode;
         void reset();
 
+        void chordCell(int index);
         static void SetPause();
         void InitSounds();
         void UnloadSounds();

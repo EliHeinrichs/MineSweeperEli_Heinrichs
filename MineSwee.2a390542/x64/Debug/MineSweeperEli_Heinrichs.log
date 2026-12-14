@@ -1,3 +1,3 @@
 ﻿  BoardModel.cpp
-C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(154,60): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\BoardModel.cpp(153,60): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
   MineSweeperEli_Heinrichs.vcxproj -> C:\Users\eheinrichs3\Desktop\MineSweeperEli_Heinrichs\x64\Debug\MineSweeperEli_Heinrichs.exe
