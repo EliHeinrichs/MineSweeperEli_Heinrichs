@@ -120,6 +120,24 @@ namespace MineSweeper {
 						DrawText("Hard", (left * 1.5f + 750),
 			750, 40, DARKGRAY);
 
+		// easy difficulty popup
+		DrawRectangleRec({ (left * 1.5f + 700) ,
+					400 ,
+				80 * 2.4f , 80 / 1.5f },
+			LIGHTGRAY);
+		DrawText("Pause", (left * 1.5f + 750),
+				
+			
+			410, 40, DARKGRAY);
+
+
+
+		DrawRectangleRec({ (left * 1.5f + 700) ,
+			630 ,
+			80 * 2.4f , 80 / 1.5f },
+			GREEN);
+		DrawText("Easy", (left * 1.5f + 750),
+			630, 40, DARKGRAY);
 
 
 		for (int index{ 0 }; index < BoardModel::CellArray.size(); ++index) {
@@ -221,9 +239,19 @@ namespace MineSweeper {
 
 
 
+			if (model.state() == BoardModel::GameState::Paused)
+			{
+				DrawRectangleRec(BoardLayout::board(), LIGHTGRAY);
+				DrawText(
+					"Paused",
+					BoardLayout::board().width / 3.3 + BoardLayout::board().x,
+					BoardLayout::board().height / 2.3 + BoardLayout::board().y,
+					80,
+					DARKGRAY);
+			}
 
 
-			if (model.debugLive)
+			if (model.debugLive && model.state() == BoardModel::GameState::Playing)
 			{
 				if (model.cellAt(index).mine)
 				{

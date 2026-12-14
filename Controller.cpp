@@ -35,6 +35,7 @@ namespace MineSweeper {
 			 BoardLayout::hitDifficultyEasy(GetMousePosition(), model);
 			 BoardLayout::hitDifficultyMiddle(GetMousePosition(), model);
 			 BoardLayout::hitDifficultyHard(GetMousePosition(), model);
+			 BoardLayout::hitPause(GetMousePosition(), model);
 		 }
 
 	

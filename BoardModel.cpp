@@ -12,6 +12,8 @@ namespace MineSweeper {
     int BoardModel::BoardY = 9;
     int BoardModel::bombCount = 10;
 
+    bool  BoardModel::paused = false;
+
     std::vector<Cell> BoardModel::CellArray{};
     Sound BoardModel::revealed;
     Sound BoardModel::flagged;
@@ -76,7 +78,7 @@ namespace MineSweeper {
     void BoardModel::reset()
     {
         CellArray.clear();
-
+        BoardModel::paused = false;
         leftClicks = 0;
         rightClicks = 0;
         timer = 0;
@@ -87,10 +89,18 @@ namespace MineSweeper {
         InitBoard(-1);
     }
 
+    void BoardModel::SetPause()
+    {
+        BoardModel::paused = !BoardModel::paused;
+    }
+
+
 
 
     BoardModel::GameState BoardModel::state() const
     {
+
+
         if (isSolved())
         {
             return GameState::Won;
@@ -102,6 +112,11 @@ namespace MineSweeper {
             {
                 return GameState::Lost;
             }
+        }
+
+        if (BoardModel::paused)
+        {
+            return GameState::Paused;
         }
 
         return GameState::Playing;
@@ -193,19 +208,23 @@ namespace MineSweeper {
 
     int BoardModel::CountDown(BoardModel::GameState state)
     {
-        if (leftClicks > 0 && state == GameState::Playing)
-        {
 
-            float dt = GetFrameTime();
-            elapsedTime += dt;
-            timer += dt;
 
-            if (timer >= 1.0f)
+
+            if (leftClicks > 0 && state == GameState::Playing)
             {
-                timer -= 1.0f;
-                return counter++;
+
+                float dt = GetFrameTime();
+                elapsedTime += dt;
+                timer += dt;
+
+                if (timer >= 1.0f)
+                {
+                    timer -= 1.0f;
+                    return counter++;
+                }
             }
-        }
+     
         return counter;
     }
 

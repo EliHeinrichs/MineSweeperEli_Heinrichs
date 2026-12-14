@@ -16,6 +16,7 @@ namespace MineSweeper {
         static Sound flagged;
         static Sound bomb;
        static Sound win;
+       static bool paused;
 
 
         // Initialize with runtime value passed to constructor
@@ -24,8 +25,7 @@ namespace MineSweeper {
             Playing,
             Won,
             Lost,
-            Menu,
-            Pause,
+            Paused,
         };
 
         GameState state() const;
@@ -37,6 +37,7 @@ namespace MineSweeper {
         static bool isKeyboardMode;
         void reset();
 
+        static void SetPause();
         void InitSounds();
         void UnloadSounds();
         void revealAllMines();

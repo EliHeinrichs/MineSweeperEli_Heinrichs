@@ -1,45 +1,45 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\",
+  "WorkspaceRootPath": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\View.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:View.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:BoardLayout.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:BoardLayout.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\View.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:View.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:BoardModel.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:BoardModel.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\View.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:View.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\Controller.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\Controller.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:Controller.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\MineSweeperEli_Heinrichs.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:BoardLayout.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:BoardModel.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:BoardLayout.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\View.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:View.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\MineSweeperEli_Heinrichs.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:MineSweeperEli_Heinrichs.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\Cell.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\Cell.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:Cell.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\Cell.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\Cell.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{2A390542-DD1C-4593-958E-12603EA7BB6B}|MineSweeperEli_Heinrichs.vcxproj|solutionrelative:Cell.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
@@ -53,36 +53,34 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 9,
               "Title": "Cell.hpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\Cell.hpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\Cell.hpp",
               "RelativeDocumentMoniker": "Cell.hpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\Cell.hpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\Cell.hpp",
               "RelativeToolTip": "Cell.hpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-11-24T23:52:23.093Z",
-              "IsPinned": true,
-              "OwnerCaption": "%3"
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "BoardModel.cpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.cpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.cpp",
               "RelativeDocumentMoniker": "BoardModel.cpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.cpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.cpp",
               "RelativeToolTip": "BoardModel.cpp",
-              "ViewState": "AgIAAFcAAAAAAAAAAAAowGgAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAALEAAAAAAAAAAAAAAMAAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-11-24T23:51:44.345Z",
               "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
+              "EditorCaption": ""
             },
             {
               "$type": "Bookmark",
@@ -102,118 +100,108 @@
               "RelativeToolTip": "..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\include\\array",
               "ViewState": "AgIAAPUBAAAAAAAAAAAEwA0CAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-12-03T01:46:53.211Z",
-              "OwnerCaption": "array"
+              "WhenOpened": "2026-12-03T01:46:53.211Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "BoardModel.hpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.hpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.hpp",
               "RelativeDocumentMoniker": "BoardModel.hpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.hpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardModel.hpp",
               "RelativeToolTip": "BoardModel.hpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-11-25T04:30:57.111Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 2,
               "Title": "Controller.cpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\Controller.cpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\Controller.cpp",
               "RelativeDocumentMoniker": "Controller.cpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\Controller.cpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\Controller.cpp",
               "RelativeToolTip": "Controller.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T05:59:51.791Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
               "Title": "Cell.cpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\Cell.cpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\Cell.cpp",
               "RelativeDocumentMoniker": "Cell.cpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\Cell.cpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\Cell.cpp",
               "RelativeToolTip": "Cell.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-11-24T23:52:19.823Z",
-              "OwnerCaption": "%3"
+              "WhenOpened": "2026-11-24T23:52:19.823Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "BoardLayout.hpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.hpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.hpp",
               "RelativeDocumentMoniker": "BoardLayout.hpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.hpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.hpp",
               "RelativeToolTip": "BoardLayout.hpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-11-24T23:52:54.561Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "View.cpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\View.cpp",
-              "RelativeDocumentMoniker": "View.cpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\View.cpp",
-              "RelativeToolTip": "View.cpp",
-              "ViewState": "AgIAAC4AAAAAAAAAAAAAAGAAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-11-25T00:22:22.399Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "View.hpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\View.hpp",
-              "RelativeDocumentMoniker": "View.hpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\View.hpp",
-              "RelativeToolTip": "View.hpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-11-25T00:36:45.011Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "View.cpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\View.cpp",
+              "RelativeDocumentMoniker": "View.cpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\View.cpp",
+              "RelativeToolTip": "View.cpp",
+              "ViewState": "AgIAANYAAAAAAAAAAAAowOgAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-25T00:22:22.399Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "View.hpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\View.hpp",
+              "RelativeDocumentMoniker": "View.hpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\View.hpp",
+              "RelativeToolTip": "View.hpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-11-25T00:36:45.011Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "BoardLayout.cpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.cpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.cpp",
               "RelativeDocumentMoniker": "BoardLayout.cpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.cpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\BoardLayout.cpp",
               "RelativeToolTip": "BoardLayout.cpp",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAACMAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAG0AAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-11-24T23:52:50.003Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%3"
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
               "Title": "MineSweeperEli_Heinrichs.cpp",
-              "DocumentMoniker": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\MineSweeperEli_Heinrichs.cpp",
+              "DocumentMoniker": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\MineSweeperEli_Heinrichs.cpp",
               "RelativeDocumentMoniker": "MineSweeperEli_Heinrichs.cpp",
-              "ToolTip": "C:\\Users\\elifr\\Desktop\\MineSweeperEli_Heinrichs\\MineSweeperEli_Heinrichs.cpp",
+              "ToolTip": "C:\\Users\\eheinrichs3\\Desktop\\MineSweeperEli_Heinrichs\\MineSweeperEli_Heinrichs.cpp",
               "RelativeToolTip": "MineSweeperEli_Heinrichs.cpp",
               "ViewState": "AgIAAAgAAAAAAAAAAAAQwAcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-11-24T23:52:57.548Z",
-              "OwnerCaption": "%3"
+              "WhenOpened": "2026-11-24T23:52:57.548Z"
             }
           ]
         }

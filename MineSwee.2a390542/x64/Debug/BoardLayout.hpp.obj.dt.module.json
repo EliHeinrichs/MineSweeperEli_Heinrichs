@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "MineSwee.2a390542\\x64\\Debug\\BoardLayout.hpp.obj.dt.obj",
+            "primary-output": "MineSwee.2a390542\\x64\\Debug\\BoardLayout.obj",
             "outputs": [
                 "MineSwee.2a390542\\x64\\Debug\\BoardLayout.hpp.obj.dt.module.json",
                 "MineSwee.2a390542\\x64\\Debug\\BoardLayout.hpp.obj.dt.d.json"

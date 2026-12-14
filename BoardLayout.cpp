@@ -101,9 +101,23 @@ namespace MineSweeper {
             model.BoardX = 30;
             model.BoardY = 16;
             model.bombCount = 99;
-            BoardLayout::CellSize = 30.0f;
-            BoardLayout::CellSizeModifier = 25.0f;
+            BoardLayout::CellSize = 32.0f;
+            BoardLayout::CellSizeModifier = 30.0f;
             model.reset();
+        }
+    }
+
+    void BoardLayout::hitPause(Vector2 point, BoardModel& model)
+    {
+
+        Rectangle hitRect = { (Left * 1.5f + 700) ,
+                    400 ,
+                80 * 2.4f , 80 / 1.5f };
+
+        if (CheckCollisionPointRec(point, hitRect))
+        {
+            model.SetPause();
+   
         }
     }
 }
