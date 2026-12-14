@@ -140,7 +140,7 @@ namespace MineSweeper {
     {
         CellArray.clear();
         CellArray.resize(BoardX * BoardY);
-
+        mineCounter = bombCount;
         // Initialize cells
         for (int i = 0; i < CellArray.size(); i++)
         {

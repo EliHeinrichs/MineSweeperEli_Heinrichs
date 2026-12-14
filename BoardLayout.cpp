@@ -123,7 +123,7 @@ namespace MineSweeper {
 
     void BoardLayout::hitUndo(Vector2 point, BoardModel& model)
     {
-
+        
         Rectangle hitRect = { (Left * 1.5f + 700) ,
                     200 ,
                 80 * 2.4f , 80 / 1.5f };
@@ -131,6 +131,17 @@ namespace MineSweeper {
         if (CheckCollisionPointRec(point, hitRect))
         {
             model.CellArray = model.UndoArray;
+            model.mineCounter = model.bombCount;
+
+            for (Cell& cell : model.CellArray)
+            {
+                if (cell.type == Cell::Type::flagged)
+                {
+                    model.mineCounter--;
+                }
+            }
+
+          
 
         }
     }
